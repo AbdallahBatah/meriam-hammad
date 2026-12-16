@@ -78,6 +78,7 @@ export default async function SiteLayout({ children, params }: { children: React
           </>
         ) : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(org)} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var h=document.documentElement;setTimeout(function(){if(!window.__swarmFx){h.classList.add('is-ready','fx-off');}},3500);})();` }} />
       </head>
       <body>
         <Preloader />

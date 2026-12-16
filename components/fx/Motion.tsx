@@ -17,6 +17,8 @@ export default function Motion() {
 
   // Smooth scroll (once)
   useEffect(() => {
+    (window as unknown as { __swarmFx?: boolean }).__swarmFx = true;
+    document.documentElement.classList.remove("fx-off");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.remove("no-js");
     if (reduce) return;

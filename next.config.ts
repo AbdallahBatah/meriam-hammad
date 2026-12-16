@@ -1,10 +1,26 @@
 import type { NextConfig } from "next";
 
+/**
+ * Next.js 16 blocks its dev-mode JavaScript for any hostname other than localhost.
+ * Replit serves the workspace preview on *.replit.dev / *.repl.co, so those must be allowed,
+ * otherwise the page renders but none of the client code (bee, cube, menus, chat) runs.
+ * Extra hostnames can be added with ALLOWED_DEV_ORIGINS="a.com,*.b.com".
+ */
+const extraOrigins = (process.env.ALLOWED_DEV_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+if (process.env.REPLIT_DEV_DOMAIN) extraOrigins.push(process.env.REPLIT_DEV_DOMAIN);
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "sharp", "pg", "exceljs", "nodemailer"],
   poweredByHeader: false,
   images: { unoptimized: true },
-  experimental: { serverActions: { bodySizeLimit: "12mb" } },
+  allowedDevOrigins: [
+    "replit.dev", "**.replit.dev",
+    "repl.co", "**.repl.co",
+    "replit.app", "**.replit.app",
+    "replit.com", "**.replit.com",
+    ...extraOrigins,
+  ],
+  experimental: { serverActions: { bodySizeLimit: "12mb", allowedOrigins: ["**.replit.dev", "**.repl.co", "**.replit.app"] } },
 };
 
 export default nextConfig;

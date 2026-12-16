@@ -840,3 +840,8 @@ html[lang="ar"] .ftr__word { direction: ltr; }
   .lang-switch { padding: 8px 11px; font-size: 13px; }
   .btn { padding: 15px 20px; }
 }
+
+/* Failsafe: if the page scripts could not load, show all content without animation */
+.fx-off [data-reveal] { opacity: 1 !important; transform: none !important; }
+.fx-off .preloader { display: none; }
+.fx-off .manifesto__text { color: var(--cream); }
