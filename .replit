@@ -1,0 +1,15 @@
+modules = ["nodejs-20", "postgresql-16"]
+run = "npm run dev"
+entrypoint = "app/(site)/[lang]/page.tsx"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["sh", "-c", "npm ci && npm run build"]
+run = ["sh", "-c", "npm run start"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
