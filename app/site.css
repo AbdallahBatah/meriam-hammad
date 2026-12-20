@@ -973,3 +973,7 @@ html[lang="ar"] .card h3 { font-weight: 500; }
 .ftr a.btn:hover { color: var(--ink); }
 .drip { color: rgba(var(--accent-rgb), 0.14); opacity: 1; }
 .pgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.mega__feature::after { background: linear-gradient(to top, rgba(22, 30, 14, 0.88) 15%, rgba(22, 30, 14, 0.15) 75%); }
+.mega__feature, .mega__feature h4, .mega__feature .mega__when { color: #fff; }
+.mega__feature .tag { color: #e6dcbf; }
+.mega__feature .pill { background: rgba(255, 255, 255, 0.92); color: #1f2417; border-color: transparent; }
