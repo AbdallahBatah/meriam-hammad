@@ -14,7 +14,7 @@ export default function Footer({ lang, t, s, programs }: { lang: Lang; t: T; s: 
       <div className="container">
         <div className="ftr__grid">
           <div className="ftr__about">
-            <img src="/brand/stacked-cream.svg" alt="The Swarm by Meriem" width={150} height={135} style={{ height: 96 }} />
+            <img src="/brand/stacked-green.svg" alt="The Swarm by Meriem" width={150} height={135} style={{ height: 96 }} />
             <p>{t("global.footer.line")}</p>
             <div className="socials">
               <a href={`https://wa.me/${s.whatsapp}`} aria-label="WhatsApp" target="_blank" rel="noopener"><WhatsApp /></a>
@@ -28,11 +28,15 @@ export default function Footer({ lang, t, s, programs }: { lang: Lang; t: T; s: 
           <div>
             <h5>{t("global.footer.explore")}</h5>
             <ul>
+              <li><Link href={h("/")}>{t("global.nav.home")}</Link></li>
               <li><Link href={h("/about")}>{t("global.nav.about")}</Link></li>
-              <li><Link href={h("/bees-school")}>{t("global.nav.school")}</Link></li>
-              <li><Link href={h("/research")}>{t("global.nav.research")}</Link></li>
+              <li><Link href={h("/b-school")}>{t("global.nav.bschool")}</Link></li>
+              <li><Link href={h("/workshop")}>{t("global.nav.workshop")}</Link></li>
+              <li><Link href={h("/research")}>{t("global.nav.rnd")}</Link></li>
+              <li><Link href={h("/community")}>{t("global.nav.community")}</Link></li>
               <li><Link href={h("/gallery")}>{t("global.link.gallery")}</Link></li>
               <li><Link href={h("/blog")}>{t("global.link.journal")}</Link></li>
+              <li><Link href={h("/") + "#faq"}>{t("home.faq.label")}</Link></li>
               <li><Link href={h("/contact")}>{t("global.nav.contact")}</Link></li>
             </ul>
           </div>
@@ -44,7 +48,7 @@ export default function Footer({ lang, t, s, programs }: { lang: Lang; t: T; s: 
               <li><a href={`mailto:${s.contact_email}`} style={{ display: "flex", gap: 10, alignItems: "center" }}><Mail width={16} /> {s.contact_email}</a></li>
               <li className="muted">{lang === "ar" ? s.address_ar : s.address_en}</li>
             </ul>
-            <Link href={h("/book")} className="btn btn--honey btn--sm" style={{ marginTop: 24 }}>{t("global.nav.book")}</Link>
+            <Link href={h("/contact")} className="btn btn--honey btn--sm" style={{ marginTop: 24 }}>{t("global.nav.contact")}</Link>
           </div>
         </div>
         <div className="ftr__word" aria-hidden>The <span>Swarm</span></div>

@@ -5,9 +5,11 @@ import { buildMeta, jsonLd } from "@/lib/seo";
 import { href, type Lang, fmtDate, fmtRange, money, pick } from "@/lib/i18n";
 import { getPrograms, getFaqs, getProjects, nextSession, unitPrice } from "@/lib/data";
 import { Arrow, Calendar, GLYPHS } from "@/components/icons";
-import CubeGallery from "@/components/fx/CubeGallery";
 import Countdown from "@/components/site/Countdown";
 import PathList from "@/components/site/PathList";
+import InquiryForm from "@/components/site/InquiryForm";
+import { inquiryLabels, programOptions } from "@/lib/inquiry";
+import { getSettings } from "@/lib/settings";
 import Faq from "@/components/site/Faq";
 import Drip from "@/components/site/Drip";
 
@@ -22,17 +24,17 @@ export default async function Home({ params }: P) {
   const { lang } = await params;
   const t = await getT(lang);
   const h = (p: string) => href(lang, p);
-  const [programs, faqs, projects, next] = await Promise.all([getPrograms(), getFaqs(), getProjects(), nextSession()]);
+  const [programs, faqs, projects, next, s] = await Promise.all([getPrograms(), getFaqs(), getProjects(), nextSession(), getSettings()]);
   const cert = programs.find((p) => p.booking_mode === "book");
   const ar = lang === "ar";
 
   const pillars: Array<[string, string, string, string]> = [
     ["training", "home.pillar.training", "/programs/certified-beekeeping-training", "img.home.hero.1"],
+    ["tasting", "home.pillar.tasting", "/programs/honey-tasting", "img.home.hero.2"],
     ["relocation", "home.pillar.relocation", "/programs/ethical-swarm-relocation-training", "img.home.hero.3"],
-    ["school", "home.pillar.school", "/bees-school", "img.home.school.1"],
-    ["workshop", "home.pillar.workshops", "/workshops-events", "img.home.hero.2"],
-    ["event", "home.pillar.events", "/workshops-events", "img.home.hero.5"],
-    ["research", "home.pillar.research", "/research", "img.home.hero.4"],
+    ["school", "home.pillar.school", "/programs/bees-school-visit", "img.home.school.1"],
+    ["workshop", "home.pillar.workshops", "/workshop", "img.home.hero.5"],
+    ["users", "home.pillar.community", "/community", "img.home.hero.4"],
   ];
 
   return (
@@ -49,7 +51,7 @@ export default async function Home({ params }: P) {
             <p className="lead hero__sub">{t("home.hero.sub")}</p>
             <div className="hero__ctas">
               <Link href={cert ? h("/book?program=" + cert.slug) : h("/book")} className="btn btn--honey">{t("home.hero.cta1")} <Arrow /></Link>
-              <Link href={h("/training")} className="btn">{t("home.hero.cta2")}</Link>
+              <Link href={h("/b-school")} className="btn">{t("home.hero.cta2")}</Link>
             </div>
             {next && (
               <Link href={h("/programs/" + next.slug)} className="hero__chip">
@@ -65,20 +67,19 @@ export default async function Home({ params }: P) {
               [3, 33, "img.home.hero.5", -15, ".35s"], [67, 33, "img.home.hero.3", -45, ".45s"],
               [19, 60.2, "img.founder", -25, ".55s"], [51, 60.2, "img.home.hero.4", -70, ".65s"],
             ] as const).map(([l, tp, k, d, dl]) => (
-              <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }} data-drift={d}>
+              <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }}>
                 <img src={t(k)} alt="" style={{ objectPosition: "50% 30%" }} />
               </div>
             ))}
-            <div className="mosaic__cell mosaic__cell--logo" style={{ top: "33%", insetInlineStart: "35%", transitionDelay: ".05s" }} data-drift="-40"><img src="/brand/mark-cream.svg" alt="" /></div>
+            <div className="mosaic__cell mosaic__cell--logo" style={{ top: "33%", insetInlineStart: "35%", transitionDelay: ".05s" }}><img src="/brand/mark-cream.svg" alt="" /></div>
           </div>
         </div>
-        <div className="scroll-cue"><i />{t("global.scroll")}</div>
       </section>
 
       {/* ───────── MARQUEE */}
       <div className="marquee" aria-hidden>
         <div className="marquee__track">
-          {[0, 1].map((k) => t("home.marquee").split("|").map((w, i) => <span className="marquee__item" key={k + "-" + i}>{w}</span>))}
+          {t("home.marquee").split("|").map((w, i) => <span className="marquee__item" key={i}>{w}</span>)}
         </div>
       </div>
 
@@ -86,11 +87,11 @@ export default async function Home({ params }: P) {
       <section className="section">
         <div className="container" data-bee-stop="left">
           <span className="eyebrow">{t("home.intro.label")}</span>
-          <p className="manifesto__text" data-words data-highlight={ar ? "الملقِّحات|النحل|الخلية" : "pollinator|native|bee|hive-based"}>{t("home.intro.text")}</p>
+          <p className="manifesto__text" data-reveal>{t("home.intro.text")}</p>
           <div className="stats">
             {[1, 2, 3].map((i) => (
               <div className="stat" key={i} data-reveal style={{ ["--d" as string]: `${i * 0.12}s` }}>
-                <div className="stat__n" data-count={t(`home.stat${i}.n`)}>{t(`home.stat${i}.n`)}</div>
+                <div className="stat__n">{t(`home.stat${i}.n`)}</div>
                 <div className="stat__l">{t(`home.stat${i}.l`)}</div>
               </div>
             ))}
@@ -132,7 +133,7 @@ export default async function Home({ params }: P) {
         <section className="section">
           <div className="container feature">
             <div className="feature__media" data-reveal="scale">
-              <img src={t("img.home.training")} alt={pick(cert, "title", lang)} data-parallax="14" loading="lazy" />
+              <img src={t("img.home.training")} alt={pick(cert, "title", lang)} loading="lazy" />
               {next && (
                 <div className="feature__badge">
                   <span className="eyebrow">{t("home.training.countdown")}</span>
@@ -171,12 +172,23 @@ export default async function Home({ params }: P) {
         </section>
       )}
 
-      {/* ───────── CUBE */}
-      <CubeGallery
-        label={t("home.cube.label")}
-        images={[1, 2, 3, 4, 5, 6].map((i) => t(`img.home.cube.${i}`))}
-        captions={[t("home.cube.c1"), t("home.cube.c2"), t("home.cube.c3")]}
-      />
+      {/* ───────── GALLERY STRIP */}
+      <section className="section band">
+        <div className="container">
+          <div className="shead" data-bee-stop="right">
+            <div>
+              <span className="eyebrow">{t("home.cube.label")}</span>
+              <h2 className="display d-l" data-reveal>{t("home.gallery.title")}</h2>
+            </div>
+            <Link href={h("/gallery")} className="link-arrow">{t("global.link.gallery")} <Arrow /></Link>
+          </div>
+          <div className="gstrip" data-stagger>
+            {([[1, "home.cube.c1"], [3, "home.cube.c2"], [5, "home.cube.c3"], [2, ""], [4, ""]] as const).map(([i, c]) => (
+              <figure key={i}><img src={t(`img.home.cube.${i}`)} alt={c ? t(c) : ""} loading="lazy" />{c && <figcaption>{t(c)}</figcaption>}</figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ───────── BEES SCHOOL */}
       <section className="section">
@@ -194,11 +206,11 @@ export default async function Home({ params }: P) {
               ))}
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
-              <Link href={h("/book?program=bees-school-visit")} className="btn btn--honey">{t("home.school.cta")} <Arrow /></Link>
-              <Link href={h("/bees-school")} className="btn">{t("global.cta.discover")}</Link>
+              <Link href={h("/programs/bees-school-visit")} className="btn btn--honey">{t("home.school.cta")} <Arrow /></Link>
+              <Link href={h("/b-school")} className="btn">{t("global.cta.discover")}</Link>
             </div>
           </div>
-          <div className="album" data-album>
+          <div className="album">
             {[1, 2, 3, 4].map((i) => (
               <div className="album__card" key={i}><img src={t(`img.home.school.${i}`)} alt="" loading="lazy" /></div>
             ))}
@@ -211,7 +223,7 @@ export default async function Home({ params }: P) {
         <div className="container founder">
           <div className="founder__frame" data-reveal="scale">
             <div className="ring" />
-            <div className="hx"><img src={t("img.founder")} alt={t("home.founder.name")} data-parallax="10" loading="lazy" /></div>
+            <div className="hx"><img src={t("img.founder")} alt={t("home.founder.name")} loading="lazy" /></div>
           </div>
           <div data-bee-stop="right">
             <span className="eyebrow">{t("home.founder.label")}</span>
@@ -236,9 +248,9 @@ export default async function Home({ params }: P) {
             </div>
           </div>
           <PathList items={[
-            { href: h("/training"), title: t("home.path1.t"), text: t("home.path1.d"), image: t("img.home.hero.1") },
-            { href: h("/bees-school"), title: t("home.path2.t"), text: t("home.path2.d"), image: t("img.home.school.1") },
-            { href: h("/workshops-events"), title: t("home.path3.t"), text: t("home.path3.d"), image: t("img.home.hero.3") },
+            { href: h("/b-school"), title: t("home.path1.t"), text: t("home.path1.d"), image: t("img.home.hero.1") },
+            { href: h("/programs/bees-school-visit"), title: t("home.path2.t"), text: t("home.path2.d"), image: t("img.home.school.1") },
+            { href: h("/workshop"), title: t("home.path3.t"), text: t("home.path3.d"), image: t("img.home.hero.3") },
             { href: h("/programs/ethical-swarm-relocation-training"), title: t("home.path4.t"), text: t("home.path4.d"), image: t("img.home.hero.2") },
             { href: h("/research"), title: t("home.path5.t"), text: t("home.path5.d"), image: t("img.founder") },
           ]} />
@@ -279,16 +291,17 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      {/* ───────── CTA */}
-      <section className="section ctaband">
+      {/* ───────── CTA + INQUIRY */}
+      <section className="section ctaband band" id="enquire">
         <Drip />
-        <div className="container" data-bee-stop="center">
-          <span className="eyebrow">{t("global.nav.contact")}</span>
-          <h2 className="display d-xl" data-reveal>{t("home.cta.title")}</h2>
-          <p className="lead" data-reveal>{t("home.cta.text")}</p>
-          <div className="ctaband__actions">
-            <Link href={h("/book")} className="btn btn--honey">{t("global.nav.book")} <Arrow /></Link>
-            <Link href={h("/contact")} className="btn">{t("global.cta.enquire")}</Link>
+        <div className="container inq" style={{ textAlign: "start" }}>
+          <div data-bee-stop="left">
+            <span className="eyebrow">{t("global.nav.contact")}</span>
+            <h2 className="display d-l" style={{ margin: "18px 0" }} data-reveal>{t("home.cta.title")}</h2>
+            <p className="lead" data-reveal>{t("home.cta.text")}</p>
+          </div>
+          <div className="panel">
+            <InquiryForm lang={lang} L={inquiryLabels(t, lang)} whatsapp={s.whatsapp} source="home" options={programOptions(programs, lang, t)} />
           </div>
         </div>
       </section>

@@ -34,7 +34,10 @@ export const LinkedIn = (p: P) => (<svg viewBox="0 0 24 24" fill="currentColor" 
 export const YouTube = (p: P) => (<svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1 31 31 0 00.4-3.8 31 31 0 00-.4-3.8zM10 15V9l5.2 3L10 15z" /></svg>);
 export const TikTok = (p: P) => (<svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.2v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 105 5.8V9a7.4 7.4 0 004.3 1.4V7.2a4.3 4.3 0 01-3.2-1.4z" /></svg>);
 
+export const Drop = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 3c3.5 4.5 6 7.6 6 10.6A6 6 0 016 13.6C6 10.6 8.5 7.5 12 3z" /><path d="M9.2 14.2a2.9 2.9 0 002.8 2.6" /></svg>);
+export const Users = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><circle cx="9" cy="8" r="3.2" /><path d="M3 20c.8-3.4 3.2-5.2 6-5.2s5.2 1.8 6 5.2" /><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.4c2 .6 3.1 2.3 3.5 5.6" /></svg>);
+
 export const GLYPHS: Record<string, (p: P) => React.JSX.Element> = {
-  training: Hive, relocation: Swarm, school: School, workshop: Spark, event: Gift, research: Flask,
+  training: Hive, tasting: Drop, users: Users, relocation: Swarm, school: School, workshop: Spark, event: Gift, research: Flask,
   community: Leaf, gallery: Image, journal: Pen, faq: Help, founder: User, story: Leaf,
 };

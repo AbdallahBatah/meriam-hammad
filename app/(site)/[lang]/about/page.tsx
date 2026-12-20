@@ -40,7 +40,7 @@ export default async function About({ params }: P) {
         <div className="container founder">
           <div className="founder__frame" data-reveal="scale">
             <div className="ring" />
-            <div className="hx"><img src={t("img.founder")} alt={t("home.founder.name")} data-parallax="10" /></div>
+            <div className="hx"><img src={t("img.founder")} alt={t("home.founder.name")} /></div>
           </div>
           <div data-bee-stop="left">
             <span className="eyebrow">{t("about.founder.label")}</span>
@@ -71,7 +71,7 @@ export default async function About({ params }: P) {
               <Link href={h("/research")} className="btn">{t("global.nav.research")}</Link>
             </div>
           </div>
-          <div className="album" data-album>
+          <div className="album">
             {[1, 2, 3].map((i) => <div className="album__card" key={i}><img src={t(`img.home.cube.${i}`)} alt="" loading="lazy" /></div>)}
           </div>
         </div>

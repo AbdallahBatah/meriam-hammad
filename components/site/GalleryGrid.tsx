@@ -8,14 +8,15 @@ export default function GalleryGrid({ items, cats, allLabel }: { items: Item[]; 
   const list = items.filter((i) => f === "all" || i.cat === f);
   useEffect(() => {
     if (open === null) return;
-    window.__lenis?.stop();
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     const k = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
       if (e.key === "ArrowRight") setOpen((o) => (o === null ? o : (o + 1) % list.length));
       if (e.key === "ArrowLeft") setOpen((o) => (o === null ? o : (o - 1 + list.length) % list.length));
     };
     window.addEventListener("keydown", k);
-    return () => { window.removeEventListener("keydown", k); window.__lenis?.start(); };
+    return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = prev; };
   }, [open, list.length]);
   return (
     <>
@@ -34,7 +35,7 @@ export default function GalleryGrid({ items, cats, allLabel }: { items: Item[]; 
         ))}
       </div>
       {open !== null && list[open] && (
-        <div className="lightbox" role="dialog" aria-label={list[open].alt} onClick={() => setOpen(null)} data-lenis-prevent>
+        <div className="lightbox" role="dialog" aria-label={list[open].alt} onClick={() => setOpen(null)}>
           <img src={list[open].src} alt={list[open].alt} onClick={(e) => e.stopPropagation()} />
           <button aria-label="Close" onClick={() => setOpen(null)}>×</button>
           <button className="nav-l" aria-label="Previous" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + list.length) % list.length); }}>‹</button>

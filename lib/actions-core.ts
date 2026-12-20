@@ -79,7 +79,7 @@ export type LeadInput = {
   type?: string; name?: string; email?: string; phone?: string; organisation?: string; subject?: string;
   message?: string; program_slug?: string; source?: string; lang?: string;
 };
-const LEAD_TYPES = ["contact", "training", "school", "event", "relocation", "partnership", "brochure", "chat", "other"];
+const LEAD_TYPES = ["contact", "training", "school", "event", "workshop", "tasting", "community", "relocation", "partnership", "brochure", "chat", "other"];
 
 export async function createLead(input: LeadInput) {
   const name = clip(input.name, 120), email = clip(input.email, 160), phone = clip(input.phone, 40);

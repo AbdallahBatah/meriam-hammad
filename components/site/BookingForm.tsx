@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Arrow } from "../icons";
+import { track, rememberVisitor } from "@/lib/track";
 
 export type BookProg = {
   slug: string; title: string; mode: "book" | "request" | "enquire"; category: string; currency: string;
@@ -47,6 +48,8 @@ export default function BookingForm({ lang, programs, initial, L, thanksBase }: 
       const r = await fetch("/api/bookings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
       const j = await r.json();
       if (!j.ok) { setErr(L["err_" + j.error] || L.err_generic); setBusy(false); return; }
+      rememberVisitor({ name: String(data.name || ""), phone: String(data.phone || ""), email: String(data.email || "") });
+      track("booking", { program: slug, participants: n, ref: j.ref });
       location.href = `${thanksBase}?ref=${encodeURIComponent(j.ref)}`;
     } catch { setErr(L.err_generic); setBusy(false); }
   };

@@ -4,7 +4,9 @@ import { buildMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { href, type Lang } from "@/lib/i18n";
 import PageHero from "@/components/site/PageHero";
-import ContactForm from "@/components/site/ContactForm";
+import InquiryForm from "@/components/site/InquiryForm";
+import { inquiryLabels, programOptions } from "@/lib/inquiry";
+import { getPrograms } from "@/lib/data";
 import { Clock, Mail, Phone, Pin, WhatsApp } from "@/components/icons";
 
 type P = { params: Promise<{ lang: Lang }>; searchParams: Promise<{ topic?: string; program?: string }> };
@@ -13,13 +15,16 @@ export async function generateMetadata({ params }: P): Promise<Metadata> { const
 export default async function Contact({ params, searchParams }: P) {
   const { lang } = await params;
   const sp = await searchParams;
-  const [t, s] = await Promise.all([getT(lang), getSettings()]);
+  const [t, s, programs] = await Promise.all([getT(lang), getSettings(), getPrograms()]);
   const h = (p: string) => href(lang, p);
   const ar = lang === "ar";
-  const topics: [string, string][] = [
-    ["training", t("contact.topic.training")], ["school", t("contact.topic.school")], ["event", t("contact.topic.event")],
-    ["relocation", t("contact.topic.relocation")], ["partnership", t("contact.topic.partnership")], ["contact", t("contact.topic.other")],
+  const options = [
+    ...programOptions(programs, lang, t).filter((o) => o.value !== "other"),
+    { value: "community", label: t("global.nav.community"), type: "community" },
+    { value: "partnership", label: t("contact.topic.partnership"), type: "partnership" },
+    { value: "other", label: t("inquiry.other"), type: "contact" },
   ];
+  const initial = sp.program ? "p:" + sp.program : undefined;
   return (
     <>
       <PageHero label={t("contact.hero.label")} title={t("contact.hero.title")} text={t("contact.hero.text")} crumbs={[{ href: h("/"), label: t("global.brand") }, { href: h("/contact"), label: t("contact.hero.label") }]} />
@@ -36,14 +41,13 @@ export default async function Contact({ params, searchParams }: P) {
             </div>
             {s.map_embed && (
               <div style={{ marginTop: 22, borderRadius: 18, overflow: "hidden", border: "1px solid var(--line)", aspectRatio: "4/3" }}>
-                <iframe src={s.map_embed} title="Map" style={{ width: "100%", height: "100%", border: 0, filter: "grayscale(.6) invert(.9) hue-rotate(180deg)" }} loading="lazy" />
+                <iframe src={s.map_embed} title="Map" style={{ width: "100%", height: "100%", border: 0, filter: "grayscale(.3)" }} loading="lazy" />
               </div>
             )}
           </div>
           <div className="panel" data-bee-stop="right">
             <h2 className="display d-m" style={{ marginBottom: 26 }}>{t("contact.form.title")}</h2>
-            <ContactForm lang={lang} topics={topics} initialTopic={sp.topic} program={sp.program}
-              L={{ topic: t("contact.form.topic"), name: t("contact.form.name"), email: t("contact.form.email"), phone: t("contact.form.phone"), org: t("contact.form.org"), message: t("contact.form.message"), send: t("contact.form.send"), sent: t("contact.form.sent"), err: ar ? "تعذّر الإرسال. تأكد من البيانات أو راسلنا عبر واتساب." : "We couldn't send that. Please check your details or message us on WhatsApp." }} />
+            <InquiryForm lang={lang} L={inquiryLabels(t, lang)} whatsapp={s.whatsapp} source="contact" options={options} initial={initial} showOrg />
           </div>
         </div>
       </section>

@@ -20,6 +20,15 @@ const nextConfig: NextConfig = {
     "replit.com", "**.replit.com",
     ...extraOrigins,
   ],
+  async redirects() {
+    // pages merged in the December 2026 navigation update
+    const moves: Array<[string, string]> = [["/training", "/b-school"], ["/bees-school", "/b-school"], ["/workshops-events", "/workshop"]];
+    return moves.flatMap(([from, to]) => [
+      { source: from, destination: to, permanent: true },
+      { source: "/ar" + from, destination: "/ar" + to, permanent: true },
+      { source: "/en" + from, destination: to, permanent: true },
+    ]);
+  },
   experimental: { serverActions: { bodySizeLimit: "12mb", allowedOrigins: ["**.replit.dev", "**.repl.co", "**.replit.app"] } },
 };
 

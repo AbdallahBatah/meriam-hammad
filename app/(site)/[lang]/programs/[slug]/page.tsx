@@ -8,6 +8,9 @@ import { getProgram, unitPrice } from "@/lib/data";
 import { getSettings, siteUrl } from "@/lib/settings";
 import { md, lines, plain } from "@/lib/md";
 import { Arrow, WhatsApp } from "@/components/icons";
+import InquiryForm from "@/components/site/InquiryForm";
+import { inquiryLabels, programOptions } from "@/lib/inquiry";
+import { getPrograms } from "@/lib/data";
 
 type P = { params: Promise<{ lang: Lang; slug: string }> };
 
@@ -28,8 +31,9 @@ export default async function ProgramPage({ params }: P) {
   const first = p.sessions.find((x) => x.status === "open") || p.sessions[0];
   const pr = unitPrice(p, first);
   const ctaLabel = p.booking_mode === "book" ? t("global.cta.book") : p.booking_mode === "request" ? t("global.cta.brochure") : t("global.cta.enquire");
-  const ctaHref = p.booking_mode === "enquire" ? h(`/contact?topic=${p.category === "training" ? "relocation" : p.category}&program=${p.slug}`) : h(`/book?program=${p.slug}`);
-  const crumbParent = p.category === "school" ? ["/bees-school", t("global.nav.school")] : p.category === "training" ? ["/training", t("training.hero.label")] : ["/workshops-events", t("events.hero.label")];
+  const ctaHref = p.booking_mode === "enquire" ? "#enquire" : h(`/book?program=${p.slug}`);
+  const allPrograms = await getPrograms();
+  const crumbParent = p.category === "workshop" || p.category === "event" ? ["/workshop", t("global.nav.workshop")] : ["/b-school", t("global.nav.bschool")];
 
   const ld = {
     "@context": "https://schema.org", "@type": "Course", name: pick(p, "title", lang), description: plain(pick(p, "summary", lang)),
@@ -50,10 +54,10 @@ export default async function ProgramPage({ params }: P) {
             <p className="lead" data-reveal>{pick(p, "summary", lang)}</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
               <Link href={ctaHref} className="btn btn--honey">{ctaLabel} <Arrow /></Link>
-              <a href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(pick(p, "title", lang))}`} className="btn" target="_blank" rel="noopener"><WhatsApp width={18} /> {t("global.cta.whatsapp")}</a>
+              <a href="#enquire" className="btn"><WhatsApp width={18} /> {t("global.cta.whatsapp")}</a>
             </div>
           </div>
-          <div className="phero__hex" data-reveal="scale"><img src={p.image || "/img/comb-01.jpg"} alt={pick(p, "title", lang)} data-parallax="10" /></div>
+          <div className="phero__hex" data-reveal="scale"><img src={p.image || "/img/comb-01.jpg"} alt={pick(p, "title", lang)} /></div>
         </div>
       </section>
 
@@ -108,6 +112,19 @@ export default async function ProgramPage({ params }: P) {
             <Link href={ctaHref} className="btn btn--honey" style={{ width: "100%", justifyContent: "center" }}>{ctaLabel} <Arrow /></Link>
             <button type="button" className="link-arrow" style={{ marginTop: 18 }} data-open-chat>{t("global.mega.ask")}</button>
           </aside>
+        </div>
+      </section>
+      <section className="section band" id="enquire">
+        <div className="container inq">
+          <div>
+            <span className="eyebrow">{pick(p, "title", lang)}</span>
+            <h2 className="display d-l" style={{ margin: "18px 0" }}>{t("bschool.inquiry.title")}</h2>
+            <p className="lead">{t("workshop.inquiry.text")}</p>
+          </div>
+          <div className="panel">
+            <InquiryForm lang={lang} L={inquiryLabels(t, lang)} whatsapp={s.whatsapp} source={"program:" + p.slug}
+              options={programOptions(allPrograms, lang, t)} initial={"p:" + p.slug} showGroup={p.category !== "training" && p.category !== "tasting"} showOrg={p.category === "school"} />
+          </div>
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />

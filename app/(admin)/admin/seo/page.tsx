@@ -72,6 +72,10 @@ export default async function Seo({ searchParams }: { searchParams: Promise<Reco
           <div className="f f--half"><label>Website address (canonical URL)</label><input name="site_url" defaultValue={s.site_url} /><small>Used in sitemap, canonical links and hreflang. The SITE_URL secret overrides this.</small></div>
           <div className="f f--half"><label>Google Analytics 4 ID</label><input name="ga4_id" defaultValue={s.ga4_id} placeholder="G-XXXXXXX" /></div>
           <div className="f f--half"><label>Google Search Console verification code</label><input name="gsc_verification" defaultValue={s.gsc_verification} /></div>
+          <div className="f f--half"><label>Meta Pixel ID (remarketing &amp; lookalike)</label><input name="meta_pixel_id" defaultValue={s.meta_pixel_id} placeholder="123456789012345" /><small>Fires PageView, Lead (form sent) and Contact (WhatsApp opened).</small></div>
+          <div className="f f--half"><label>TikTok Pixel ID</label><input name="tiktok_pixel_id" defaultValue={s.tiktok_pixel_id} /></div>
+          <div className="f f--half"><label>Google Ads ID</label><input name="google_ads_id" defaultValue={s.google_ads_id} placeholder="AW-123456789" /></div>
+          <div className="f f--half"><label>Google Ads conversion label (lead)</label><input name="google_ads_label" defaultValue={s.google_ads_label} placeholder="AbCdEfGh123" /></div>
           <div className="f"><label>Organisation description for search & AI (structured data)</label><div className="bi"><textarea name="org_description_en" defaultValue={s.org_description_en} /><textarea name="org_description_ar" defaultValue={s.org_description_ar} dir="rtl" /></div></div>
           <div className="f"><label>llms.txt — custom text for AI assistants (leave empty to auto-generate from your content)</label><textarea className="md" name="llms_txt" defaultValue={s.llms_txt} placeholder={auto.slice(0, 600) + "\n…"} /></div>
           <div className="f"><label>Extra robots.txt disallow paths (one per line, starting with /)</label><textarea name="robots_extra" defaultValue={s.robots_extra} /></div>

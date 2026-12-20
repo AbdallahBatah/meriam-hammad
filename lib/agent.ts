@@ -36,7 +36,7 @@ const TOOLS = [{
         type: "object",
         properties: {
           name: { type: "string" }, phone: { type: "string" }, email: { type: "string" },
-          type: { type: "string", enum: ["training", "school", "event", "relocation", "partnership", "brochure", "chat", "other"] },
+          type: { type: "string", enum: ["training", "tasting", "school", "workshop", "event", "community", "relocation", "partnership", "brochure", "chat", "other"] },
           message: { type: "string", description: "Short summary of what the visitor needs" },
           organisation: { type: "string" },
         },
@@ -67,7 +67,7 @@ async function knowledge(lang: Lang) {
     return `- slug: ${p.slug} | ${p.title_en} / ${p.title_ar} | category ${p.category} | booking mode: ${p.booking_mode === "book" ? "bookable with dates and fee" : p.booking_mode === "request" ? "booking REQUEST with preferred date; fees shared via brochure" : "enquiry only (save a lead)"}\n  Summary: ${plain(p.summary_en)}\n  Duration: ${p.duration_en} · Audience: ${p.audience_en}\n  Includes: ${p.includes_en.replace(/\n/g, "; ")}\n  Page: ${base}${href(lang, "/programs/" + p.slug)}${sess ? "\n  Dates:\n" + sess : ""}`;
   }).join("\n");
   const faqText = faqs.map((f) => `Q: ${f.q_en}\nA: ${f.a_en}`).join("\n");
-  return { s, base, text: `ORGANISATION\n${s.org_description_en}\nFounder: Dr. Meriem Hammal ("Bee Fairy Lady"), veterinarian, entomologist, professional beekeeper specialised in royal jelly and queen breeding; President of the North Africa Youth Beekeeping Commission; member of the Honey Quality Commission, Apimondia Africa.\nContact: WhatsApp/phone ${s.contact_phone}, email ${s.contact_email}, ${s.address_en}.\n\nPROGRAMMES\n${progText}\n\nPAYMENT\n${s.payment_note_en}${s.bank_iban ? `\nBank: ${s.bank_name} · Account name: ${s.bank_account_name} · IBAN: ${s.bank_iban}${s.bank_swift ? " · SWIFT: " + s.bank_swift : ""}` : "\nBank details are sent by the team after booking."}\nOnline card payment is not available yet.\n\nFAQ\n${faqText}\n\nEXTRA NOTES FROM THE TEAM\n${s.ai_extra || "-"}` };
+  return { s, base, text: `ORGANISATION\n${s.org_description_en}\nFounder: Dr. Meriem Hammal ("Bee Fairy Lady"), veterinarian and professional beekeeper specialised in royal jelly and queen breeding (she is NOT an entomologist — never call her one); President of the North Africa Youth Beekeeping Commission; member of the Honey Quality Commission, Apimondia Africa.\nContact: WhatsApp/phone ${s.contact_phone}, email ${s.contact_email}, ${s.address_en}.\n\nPROGRAMMES\n${progText}\n\nPAYMENT\n${s.payment_note_en}${s.bank_iban ? `\nBank: ${s.bank_name} · Account name: ${s.bank_account_name} · IBAN: ${s.bank_iban}${s.bank_swift ? " · SWIFT: " + s.bank_swift : ""}` : "\nBank details are sent by the team after booking."}\nOnline card payment is not available yet.\n\nFAQ\n${faqText}\n\nEXTRA NOTES FROM THE TEAM\n${s.ai_extra || "-"}` };
 }
 
 function systemPrompt(lang: Lang, k: string, today: string) {

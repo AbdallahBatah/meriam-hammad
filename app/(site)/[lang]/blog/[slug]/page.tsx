@@ -35,7 +35,7 @@ export default async function Post({ params }: P) {
         </div>
       </section>
       <div className="container" style={{ maxWidth: 1180 }}>
-        {p.cover && <div className="article-cover" data-reveal="scale"><img src={p.cover} alt="" data-parallax="10" /></div>}
+        {p.cover && <div className="article-cover" data-reveal="scale"><img src={p.cover} alt="" /></div>}
         <div className="prose" style={{ margin: "0 auto 120px" }} data-bee-stop="left" dangerouslySetInnerHTML={{ __html: md(pick(p, "body", lang)) }} />
         <div style={{ margin: "-60px auto 120px", maxWidth: "70ch" }}><Link href={h("/blog")} className="link-arrow">{t("blog.hero.label")} <Arrow /></Link></div>
       </div>

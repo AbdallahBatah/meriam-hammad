@@ -42,7 +42,7 @@ export default async function Research({ params }: P) {
           <div className="container" style={{ display: "grid", gap: 80 }}>
             {real.map((p, i) => (
               <article key={p.id} className="feature" data-bee-stop={i % 2 ? "left" : "right"}>
-                <div className="feature__media" style={{ aspectRatio: "4/3" }}><img src={p.image || "/img/comb-02.jpg"} alt="" data-parallax="10" /></div>
+                <div className="feature__media" style={{ aspectRatio: "4/3" }}><img src={p.image || "/img/comb-02.jpg"} alt="" /></div>
                 <div>
                   <span className="pill">{pick(p, "status", lang)}</span>
                   <h2 className="display d-m" style={{ margin: "16px 0" }}>{pick(p, "title", lang)}</h2>

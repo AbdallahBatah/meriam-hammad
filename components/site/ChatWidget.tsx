@@ -65,7 +65,7 @@ export default function ChatWidget({ lang, L, whatsapp }: { lang: "en" | "ar"; L
     );
 
   return (
-    <div className="chat" role="dialog" aria-label={L.title} data-lenis-prevent>
+    <div className="chat" role="dialog" aria-label={L.title}>
       <div className="chat__head">
         <div className="chat__avatar"><img src="/brand/mark-cream.svg" alt="" /></div>
         <div><strong>{L.title}</strong><small>{L.subtitle}</small></div>

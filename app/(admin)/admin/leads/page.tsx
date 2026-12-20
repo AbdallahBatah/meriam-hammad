@@ -24,7 +24,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
       <Flash sp={sp} />
       <form className="filters">
         <input name="q" placeholder="Search" defaultValue={sp.q} />
-        <select name="type" defaultValue={sp.type || ""}><option value="">All types</option>{["contact", "training", "school", "event", "relocation", "partnership", "brochure", "chat", "other"].map((s) => <option key={s}>{s}</option>)}</select>
+        <select name="type" defaultValue={sp.type || ""}><option value="">All types</option>{["contact", "training", "school", "event", "workshop", "tasting", "community", "relocation", "partnership", "brochure", "chat", "other"].map((s) => <option key={s}>{s}</option>)}</select>
         <select name="status" defaultValue={sp.status || ""}><option value="">Any status</option>{["new", "contacted", "qualified", "won", "closed"].map((s) => <option key={s}>{s}</option>)}</select>
         <select name="source" defaultValue={sp.source || ""}><option value="">Any source</option><option value="website">Website</option><option value="ai">AI assistant</option></select>
         <button className="a-btn">Filter</button>

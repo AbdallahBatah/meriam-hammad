@@ -18,6 +18,17 @@ export function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // ?theme=cream|white lets the team preview a colour theme in their own browser (?theme=reset clears it)
+  const theme = req.nextUrl.searchParams.get("theme");
+  if (theme !== null) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete("theme");
+    const res = NextResponse.redirect(url);
+    if (theme === "cream" || theme === "white") res.cookies.set("swarm_theme", theme, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+    else res.cookies.delete("swarm_theme");
+    return res;
+  }
+
   // /en/... is never public — redirect to the clean URL
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const url = req.nextUrl.clone();

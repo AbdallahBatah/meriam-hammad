@@ -32,20 +32,25 @@ const SETTINGS: Record<string, string> = {
   llms_txt: "",
   robots_extra: "",
   ga4_id: "",
+  site_theme: "cream",
+  meta_pixel_id: "",
+  google_ads_id: "",
+  google_ads_label: "",
+  tiktok_pixel_id: "",
   gsc_verification: "",
   org_description_en:
-    "The Swarm by Meriem is a UAE beekeeping, research and philanthropic company founded by Dr. Meriem Hammal, veterinarian, entomologist and professional beekeeper. It runs certified beekeeping training, ethical swarm relocation training, The Bees School UAE, workshops, private events and pollinator research.",
+    "The Swarm by Meriem is a UAE beekeeping, research and philanthropic company founded by Dr. Meriem Hammal, veterinarian and professional beekeeper. It runs certified beekeeping training, ethical swarm relocation training, The Bees School UAE, workshops, private events and pollinator research.",
   org_description_ar:
-    "ذا سوارم من مريم شركة إماراتية لتربية النحل والبحث العلمي والعمل الخيري، أسستها د. مريم حمّال، الطبيبة البيطرية وعالمة الحشرات ومربية النحل المحترفة. تقدم تدريبًا معتمدًا في تربية النحل، وتدريبًا على نقل الطرود بأخلاقيات، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة وأبحاثًا في علوم الملقِّحات.",
+    "ذا سوارم من مريم شركة إماراتية لتربية النحل والبحث العلمي والعمل الخيري، أسستها د. مريم حمّال، الطبيبة البيطرية ومربية النحل المحترفة. تقدم تدريبًا معتمدًا في تربية النحل، وتدريبًا على نقل الطرود بأخلاقيات، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة وأبحاثًا في علوم الملقِّحات.",
 };
 
 const SEO: Array<[string, string, string, string, string, string, number]> = [
   ["/", "Home", "The Swarm by Meriem | Beekeeping Training & Bee School UAE", "ذا سوارم من مريم | تدريب تربية النحل ومدرسة النحل في الإمارات", "Certified beekeeping training, The Bees School UAE, workshops, private events and ethical swarm relocation, led by Dr. Meriem Hammal.", "تدريب معتمد في تربية النحل، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة ونقل الطرود بأخلاقيات، بقيادة د. مريم حمّال.", 1],
-  ["/about", "About", "About Dr. Meriem Hammal & The Swarm | UAE Beekeeping", "عن ذا سوارم ود. مريم حمّال | ذا سوارم من مريم", "Meet Dr. Meriem Hammal, the “Bee Fairy Lady” — veterinarian, entomologist and professional beekeeper — and the mission behind The Swarm.", "تعرّف على د. مريم حمّال «جنيّة النحل»، الطبيبة البيطرية وعالمة الحشرات ومربية النحل، وعلى رسالة ذا سوارم.", 0.8],
-  ["/training", "Training", "Certified Beekeeping Training in the UAE | The Swarm", "دورة تربية النحل المعتمدة في الإمارات | ذا سوارم من مريم", "Practical, certified beekeeping training in the UAE. Next cohort 9 Jan – 6 Feb 2027. Plus ethical swarm relocation training.", "دورة عملية معتمدة في تربية النحل بالإمارات. الدفعة القادمة 9 يناير – 6 فبراير 2027، إضافة إلى تدريب نقل الطرود بأخلاقيات.", 0.9],
-  ["/bees-school", "The Bees School UAE", "The Bees School UAE | School Visits About Bees", "مدرسة النحل الإمارات | زيارات مدرسية عن النحل والاستدامة", "The UAE's first educational platform about bees, sustainability and environmental awareness. Book a school visit or request the brochure.", "أول منصة تعليمية في الإمارات عن النحل والاستدامة والوعي البيئي. احجز زيارة مدرسية أو اطلب الكتيّب.", 0.9],
-  ["/workshops-events", "Workshops & events", "Bee Workshops, Birthdays & CSR in the UAE | The Swarm", "ورش عمل النحل وأعياد الميلاد وأنشطة المسؤولية المجتمعية | ذا سوارم", "Hands-on bee workshops, nature birthdays and CSR team activities across the UAE.", "ورش عمل تفاعلية عن النحل، وأعياد ميلاد في الطبيعة، وأنشطة مسؤولية مجتمعية للفرق في الإمارات.", 0.8],
-  ["/research", "Research", "Pollinator Research & Projects | The Swarm by Meriem", "أبحاث ومشاريع الملقِّحات | ذا سوارم من مريم", "Research on pollinator health, native bees and food security, and partnerships with government, corporate and research institutions.", "أبحاث في صحة الملقِّحات والنحل المحلي والأمن الغذائي، وشراكات مع الجهات الحكومية والمؤسسات ومراكز الأبحاث.", 0.7],
+  ["/about", "About", "About Dr. Meriem Hammal & The Swarm | UAE Beekeeping", "عن ذا سوارم ود. مريم حمّال | ذا سوارم من مريم", "Meet Dr. Meriem Hammal, the “Bee Fairy Lady” — veterinarian and professional beekeeper — and the mission behind The Swarm.", "تعرّف على د. مريم حمّال «جنيّة النحل»، الطبيبة البيطرية ومربية النحل المحترفة، وعلى رسالة ذا سوارم.", 0.8],
+  ["/b-school", "B School", "B School — The Bees School UAE | Courses, Training & Honey Tasting", "مدرسة النحل الإمارات | دورات وتدريب وتذوّق العسل", "Certified beekeeping training, ethical swarm relocation, honey tasting and school visits in the UAE with Dr. Meriem Hammal.", "تدريب معتمد في تربية النحل، ونقل الطرود بأخلاقيات، وتذوّق العسل، وزيارات مدرسية في الإمارات مع د. مريم حمّال.", 0.9],
+  ["/workshop", "Workshop", "Bee Workshops in the UAE | The Swarm by Meriem", "ورش عمل عن النحل في الإمارات | ذا سوارم من مريم", "Hands-on bee workshops for children, families, teams and adults across the UAE. Send your details and continue on WhatsApp.", "ورش تفاعلية عن النحل للأطفال والعائلات والفرق والكبار في الإمارات. أرسل بياناتك وتابع عبر واتساب.", 0.8],
+  ["/community", "Community Engagement", "Community Engagement | The Swarm by Meriem", "المشاركة المجتمعية | ذا سوارم من مريم", "Beekeeping programmes for women in rural areas, youth, schools and CSR partners.", "برامج تربية النحل للنساء في المناطق الريفية والشباب والمدارس وشركاء المسؤولية المجتمعية.", 0.7],
+  ["/research", "Research & Development", "Research & Development | The Swarm by Meriem", "البحث والتطوير | ذا سوارم من مريم", "Research on pollinator health, native bees and food security, and partnerships with government, corporate and research institutions.", "أبحاث في صحة الملقِّحات والنحل المحلي والأمن الغذائي، وشراكات مع الجهات الحكومية والمؤسسات ومراكز الأبحاث.", 0.7],
   ["/gallery", "Gallery", "Gallery | The Swarm by Meriem", "معرض الصور | ذا سوارم من مريم", "Photos from our apiaries, training sessions, school visits and events.", "صور من مناحلنا ودوراتنا التدريبية وزياراتنا المدرسية وفعالياتنا.", 0.6],
   ["/blog", "Journal", "Journal — Notes from the Apiary | The Swarm by Meriem", "المدونة — ملاحظات من المنحل | ذا سوارم من مريم", "Articles about bees, beekeeping in the UAE, pollinators and sustainability.", "مقالات عن النحل وتربيته في الإمارات والملقِّحات والاستدامة.", 0.7],
   ["/contact", "Contact", "Contact The Swarm by Meriem | Bookings & Swarm Help", "تواصل مع ذا سوارم من مريم | الحجوزات والمدارس ونقل الطرود", "Reach our team by WhatsApp, phone or email for training, school visits, events, swarm relocation and partnerships.", "تواصل مع فريقنا عبر واتساب أو الهاتف أو البريد للتدريب والزيارات المدرسية والفعاليات ونقل الطرود والشراكات.", 0.8],
@@ -93,6 +98,69 @@ export async function seed() {
 
   const media = await rawQ("SELECT COUNT(*)::int AS n FROM media");
   if (Number(media[0].n) === 0) await seedMedia();
+
+  await migrate();
+}
+
+/** One-time data updates for databases created by earlier versions. */
+async function migrate() {
+  const row = await rawQ("SELECT value FROM settings WHERE key='migration'");
+  const v = Number(row[0]?.value || 0);
+  if (v < 2) {
+    // Dec 2026 review: new navigation + Dr. Meriem is not an entomologist
+    await rawQ("DELETE FROM seo WHERE path IN ('/training','/bees-school','/workshops-events')");
+    await rawQ("UPDATE seo SET label='Research & Development', title_en='Research & Development | The Swarm by Meriem', title_ar='البحث والتطوير | ذا سوارم من مريم' WHERE path='/research'");
+    const fixes: Array<[string, string]> = [
+      ["veterinarian, entomologist and professional beekeeper", "veterinarian and professional beekeeper"],
+      ["a veterinarian and entomologist", "a veterinarian and professional beekeeper"],
+      ["Veterinarian, entomologist and professional beekeeper", "Veterinarian and professional beekeeper"],
+      ["Veterinarian, entomologist, beekeeper", "Veterinarian & professional beekeeper"],
+      ["veterinary and entomological knowledge", "veterinary and scientific knowledge of the colony"],
+      ["الطبيبة البيطرية وعالمة الحشرات ومربية النحل المحترفة", "الطبيبة البيطرية ومربية النحل المحترفة"],
+      ["الطبيبة البيطرية وعالمة الحشرات ومربية النحل", "الطبيبة البيطرية ومربية النحل المحترفة"],
+      ["طبيبة بيطرية وعالمة حشرات ومربية نحل محترفة", "طبيبة بيطرية ومربية نحل محترفة"],
+      ["طبيبة بيطرية وعالمة حشرات", "طبيبة بيطرية ومربية نحل محترفة"],
+      ["طبيبة بيطرية، عالمة حشرات، مربية نحل", "طبيبة بيطرية ومربية نحل محترفة"],
+    ];
+    const cols: Record<string, string[]> = {
+      programs: ["summary_en", "summary_ar", "body_en", "body_ar", "tagline_en", "tagline_ar"],
+      settings: ["value"],
+      seo: ["desc_en", "desc_ar", "title_en", "title_ar"],
+      content: ["en", "ar"],
+      posts: ["body_en", "body_ar", "excerpt_en", "excerpt_ar"],
+    };
+    for (const [table, cs] of Object.entries(cols))
+      for (const c of cs)
+        for (const [a, b] of fixes) await rawQ(`UPDATE ${table} SET ${c}=replace(${c},$1,$2) WHERE ${c} LIKE '%' || $1 || '%'`, [a, b]);
+    await ensureHoneyTasting();
+    await rawQ("INSERT INTO settings(key,value) VALUES('migration','2') ON CONFLICT(key) DO UPDATE SET value='2'");
+  }
+}
+
+async function ensureHoneyTasting() {
+  const ex = await rawQ("SELECT 1 FROM programs WHERE slug='honey-tasting'");
+  if (ex.length) return;
+  await insertProgram({
+    slug: "honey-tasting",
+    category: "tasting",
+    title_en: "Honey Tasting",
+    title_ar: "تذوّق العسل",
+    tagline_en: "Discover honey with all your senses",
+    tagline_ar: "اكتشف العسل بكل حواسك",
+    summary_en: "A guided tasting that explores the colours, aromas and flavours of different honeys — and what they tell us about flowers, seasons and the bees that made them.",
+    summary_ar: "تجربة تذوّق موجَّهة تستكشف ألوان أنواع العسل المختلفة وروائحها ونكهاتها، وما تخبرنا به عن الأزهار والمواسم والنحل الذي صنعها.",
+    body_en: "## A journey through honey\nEach tasting is guided by our team and introduces how honey is made, how its character changes with the flowers bees visit, and how to recognise quality.\n\n## Details\nDates, duration and fees are shared on request — send your details and we'll continue on WhatsApp.",
+    body_ar: "## رحلة بين أنواع العسل\nيرشد فريقنا كل جلسة تذوّق، ونتعرّف فيها على طريقة صنع العسل، وكيف تتغير صفاته باختلاف الأزهار التي يزورها النحل، وكيف نميّز جودته.\n\n## التفاصيل\nنشارك المواعيد والمدة والرسوم عند الطلب، أرسل بياناتك وسنكمل معك عبر واتساب.",
+    includes_en: "Guided tasting of several honeys\nHow honey is made and stored\nRecognising quality and origin",
+    includes_ar: "تذوّق موجَّه لعدة أنواع من العسل\nكيف يُصنع العسل ويُخزَّن\nتمييز الجودة والمصدر",
+    audience_en: "Adults, families & groups",
+    audience_ar: "للكبار والعائلات والمجموعات",
+    duration_en: "Details on request",
+    duration_ar: "التفاصيل عند الطلب",
+    image: "/img/comb-05.jpg",
+    booking_mode: "enquire",
+    sort: 3,
+  });
 }
 
 async function insertProgram(p: Record<string, unknown>) {
@@ -113,9 +181,9 @@ async function seedPrograms() {
     tagline_en: "Five practical Saturdays in the apiary",
     tagline_ar: "خمسة أيام سبت عملية داخل المنحل",
     summary_en:
-      "A practical, certified programme for beginners and enthusiasts who want to keep bees responsibly in the UAE — taught in the apiary by a veterinarian and entomologist.",
+      "A practical, certified programme for beginners and enthusiasts who want to keep bees responsibly in the UAE — taught in the apiary by a veterinarian and professional beekeeper.",
     summary_ar:
-      "برنامج عملي معتمد للمبتدئين والهواة الراغبين في تربية النحل بمسؤولية في الإمارات، يُقدَّم داخل المنحل على يد طبيبة بيطرية وعالمة حشرات.",
+      "برنامج عملي معتمد للمبتدئين والهواة الراغبين في تربية النحل بمسؤولية في الإمارات، يُقدَّم داخل المنحل على يد طبيبة بيطرية ومربية نحل محترفة.",
     body_en:
       "## What you will learn\nFrom your first look inside a hive to confident colony management, the programme combines short theory with practical sessions at the apiary.\n\n## Who it is for\nBeginners, hobbyists, farm owners and anyone who wants to understand bees and keep them responsibly.\n\n## Certification\nParticipants who complete the practical sessions receive a certificate of completion from The Swarm by Meriem.",
     body_ar:
