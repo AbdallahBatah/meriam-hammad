@@ -61,11 +61,14 @@ Every conversation is saved under **AI conversations**.
 - JSON-LD: Organization + EducationalOrganization, Person (founder), WebSite, Course + CourseInstance, FAQPage, BlogPosting
 - `/sitemap.xml` (both languages with alternates), `/robots.txt` (AI crawlers allowed), `/llms.txt` (auto-generated or custom)
 
-## Front-end motion
-- Interactive honeycomb canvas background (reacts to cursor and scroll)
-- A bee flies down every page drawing a honey thread, leaving honey drops at each section
-- Scroll-built 3D photo cube, album fan-out, word-by-word manifesto, counters, parallax, magnetic buttons, mega menu, preloader drawing the logo
-- Respects "reduce motion" settings
+## Website design (switchable in Admin → Settings → Website design)
+Content, pages, menu and forms are the same in every design; only the look and motion change.
+- **New design, cream** (default) and **New design, white**: calm light design with olive accents, a static honeycomb pattern and soft fade-ins on scroll.
+- **Classic design**: the original dark honey look: interactive honeycomb canvas, a bee that flies down every page on a honey thread, scroll-built 3D photo cube, album fan-out, word-by-word manifesto, counters, parallax, smooth scrolling, preloader and custom cursor.
+- Preview any design only in your own browser with `?theme=cream`, `?theme=white` or `?theme=classic` (`?theme=reset` to go back).
+- Both respect the visitor's "reduce motion" setting.
+
+**Editing styles:** edit `styles/calm.css`, `styles/classic.css` or `styles/shared.css`, then run `pip install tinycss2 && python3 scripts/build-themes.py`. It writes the scoped files in `app/themes/` that the site loads, so the two designs never affect each other.
 
 ## Structure
 ```
@@ -73,5 +76,6 @@ app/(site)/[lang]/…   public pages (EN at /, AR at /ar via proxy.ts)
 app/(admin)/admin/…   admin panel + server actions
 app/api/…             bookings, leads, chat, admin media & exports
 lib/                  db, schema, seed, content defaults (all texts), agent, seo
-components/fx/        HexField, BeeJourney, CubeGallery, Motion, Preloader, Cursor
+components/fx/        Motion (calm) · MotionClassic, HexField, BeeJourney, CubeGallery, Preloader, Cursor (classic)
+styles/               CSS sources for the designs → scripts/build-themes.py → app/themes/
 ```

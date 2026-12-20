@@ -12,16 +12,26 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   );
   return (
     <>
-      <div className="a-top"><div><h1>Settings</h1><p>Contact details, social links, payment instructions and the AI assistant.</p></div></div>
+      <div className="a-top"><div><h1>Settings</h1><p>Website design, contact details, social links, payment instructions and the AI assistant.</p></div></div>
       <Flash sp={sp} />
       <form action={saveSettings}>
-        <div className="a-card"><h2>Website colours</h2><div className="form-grid">
-          <div className="f f--half"><label>Colour theme</label>
+        <div className="a-card"><h2>Website design</h2><div className="form-grid">
+          <div className="f"><label>Design shown to visitors</label>
             <select name="site_theme" defaultValue={s.site_theme || "cream"}>
-              <option value="cream">Cream + olive green</option>
-              <option value="white">White + deep olive</option>
+              <option value="cream">New design: calm, cream + olive green</option>
+              <option value="white">New design: calm, white + deep olive</option>
+              <option value="classic">Classic design: dark honey, with the flying bee, honeycomb background and 3D photo cube</option>
             </select>
-            <small>Preview any theme in your own browser without changing it for visitors: add ?theme=white or ?theme=cream to any page address (?theme=reset to go back).</small>
+            <small>Switch at any time: the content, pages, menu and forms stay the same; only the look and the animations change. To preview a design in your own browser without changing it for visitors, add ?theme=cream, ?theme=white or ?theme=classic to any page address (?theme=reset to go back).</small>
+          </div>
+          <div className="f"><label>Quick preview</label>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <a className="a-btn" href="/?theme=cream" target="_blank" rel="noopener">Cream</a>
+              <a className="a-btn" href="/?theme=white" target="_blank" rel="noopener">White</a>
+              <a className="a-btn" href="/?theme=classic" target="_blank" rel="noopener">Classic</a>
+              <a className="a-btn" href="/?theme=reset" target="_blank" rel="noopener">Back to the saved design</a>
+            </div>
+            <small>Opens the site in a new tab with that design, only for you.</small>
           </div>
         </div></div>
         <div className="a-card"><h2>Contact</h2><div className="form-grid">

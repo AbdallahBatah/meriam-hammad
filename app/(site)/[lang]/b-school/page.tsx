@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getT } from "@/lib/content";
 import { buildMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { getTheme } from "@/lib/theme";
 import { href, type Lang } from "@/lib/i18n";
 import { getPrograms, getFaqs } from "@/lib/data";
 import { inquiryLabels, programOptions } from "@/lib/inquiry";
@@ -19,7 +20,7 @@ const BSCHOOL = ["training", "tasting", "school"];
 
 export default async function BSchool({ params }: P) {
   const { lang } = await params;
-  const [t, s, all, faqs] = await Promise.all([getT(lang), getSettings(), getPrograms(), getFaqs()]);
+  const [t, s, all, faqs, theme] = await Promise.all([getT(lang), getSettings(), getPrograms(), getFaqs(), getTheme()]);
   const h = (p: string) => href(lang, p);
   const programs = all.filter((p) => BSCHOOL.includes(p.category));
   const relevantFaqs = faqs.filter((f) => ["training", "school", "booking", "relocation"].includes(f.category));
@@ -35,7 +36,7 @@ export default async function BSchool({ params }: P) {
 
       <section className="section" id="programmes" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="shead">
+          <div className="shead" data-bee-stop="right">
             <div>
               <span className="eyebrow">{t("bschool.programmes.label")}</span>
               <h2 className="display d-l" data-reveal>{t("bschool.programmes.title")}</h2>
@@ -47,7 +48,7 @@ export default async function BSchool({ params }: P) {
 
       <section className="section band">
         <div className="container split">
-          <div>
+          <div data-bee-stop="left">
             <span className="eyebrow">{t("bschool.schools.label")}</span>
             <h2 className="display d-l" style={{ margin: "18px 0 22px" }} data-reveal>{t("home.school.title")}</h2>
             <p className="lead" data-reveal>{t("school.p1")}</p>
@@ -59,7 +60,7 @@ export default async function BSchool({ params }: P) {
             </div>
             <Link href={h("/programs/bees-school-visit")} className="btn btn--honey" style={{ marginTop: 30 }}>{t("home.school.cta")} <Arrow /></Link>
           </div>
-          <div className="album">
+          <div className="album" data-album={theme === "classic" ? "" : undefined}>
             {[1, 2, 3, 4].map((i) => <div className="album__card" key={i}><img src={t(`img.home.school.${i}`)} alt="" loading="lazy" /></div>)}
           </div>
         </div>
@@ -67,7 +68,7 @@ export default async function BSchool({ params }: P) {
 
       <section className="section">
         <div className="container">
-          <span className="eyebrow">{t("training.how.label")}</span>
+          <span className="eyebrow" data-bee-stop="right">{t("training.how.label")}</span>
           <ol className="how" style={{ padding: 0, margin: "30px 0 0" }} data-stagger>{[1, 2, 3, 4].map((i) => <li key={i}>{t(`training.how.${i}`)}</li>)}</ol>
         </div>
       </section>
@@ -83,7 +84,7 @@ export default async function BSchool({ params }: P) {
 
       <section className="section band" id="enquire">
         <div className="container inq">
-          <div>
+          <div data-bee-stop="left">
             <span className="eyebrow">{t("global.nav.bschool")}</span>
             <h2 className="display d-l" style={{ margin: "18px 0" }}>{t("bschool.inquiry.title")}</h2>
             <p className="lead">{t("workshop.inquiry.text")}</p>

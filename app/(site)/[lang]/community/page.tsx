@@ -31,7 +31,7 @@ export default async function Community({ params }: P) {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <span className="draft-tag">{t("community.draft")}</span>
+          <span className="draft-tag" data-bee-stop="right">{t("community.draft")}</span>
           <div className="cards" style={{ marginTop: 26 }} data-stagger>
             {[1, 2, 3, 4].map((i) => {
               const I = icons[i - 1];
@@ -42,12 +42,12 @@ export default async function Community({ params }: P) {
       </section>
 
       <section className="section">
-        <div className="container"><p className="quote" data-reveal>{t("about.quote")}</p></div>
+        <div className="container"><p className="quote" data-reveal data-bee-stop="left">{t("about.quote")}</p></div>
       </section>
 
       <section className="section band" id="enquire">
         <div className="container inq">
-          <div>
+          <div data-bee-stop="left">
             <span className="eyebrow">{t("global.nav.community")}</span>
             <h2 className="display d-l" style={{ margin: "18px 0" }}>{t("community.inquiry.title")}</h2>
             <p className="lead">{t("community.inquiry.text")}</p>

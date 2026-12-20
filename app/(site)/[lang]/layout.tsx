@@ -5,9 +5,10 @@ import "@fontsource/cormorant-garamond/latin-300-italic.css";
 import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "@fontsource-variable/manrope/wght.css";
 import "../../tajawal.css";
-import "../../site.css";
+import "../../themes/calm.css";
+import "../../themes/classic.css";
+import "../../themes/shared.css";
 import { notFound } from "next/navigation";
-import { cookies } from "next/headers";
 import type { Viewport } from "next";
 import { isLang, dirOf, href, type Lang, fmtRange, money, pick } from "@/lib/i18n";
 import { getT } from "@/lib/content";
@@ -18,9 +19,18 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import ChatWidget from "@/components/site/ChatWidget";
 import Motion from "@/components/fx/Motion";
+import MotionClassic from "@/components/fx/MotionClassic";
+import HexField from "@/components/fx/HexField";
+import Preloader from "@/components/fx/Preloader";
+import Cursor from "@/components/fx/Cursor";
+import BeeJourney from "@/components/fx/BeeJourney";
+import { getTheme } from "@/lib/theme";
 
 export const dynamic = "force-dynamic";
-export const viewport: Viewport = { themeColor: "#f6f1e4", width: "device-width", initialScale: 1 };
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await getTheme();
+  return { themeColor: theme === "classic" ? "#0a0b08" : theme === "white" ? "#ffffff" : "#f6f1e4", width: "device-width", initialScale: 1 };
+}
 
 const BSCHOOL = ["training", "tasting", "school"];
 const clean = (v: string, re: RegExp) => (v || "").replace(re, "");
@@ -29,11 +39,10 @@ export default async function SiteLayout({ children, params }: { children: React
   const { lang: l } = await params;
   if (!isLang(l)) notFound();
   const lang = l as Lang;
-  const [t, s, programs, next, jar] = await Promise.all([getT(lang), getSettings(), getPrograms(), nextSession(), cookies()]);
+  const [t, s, programs, next, theme] = await Promise.all([getT(lang), getSettings(), getPrograms(), nextSession(), getTheme()]);
+  const classic = theme === "classic";
   const h = (p: string) => href(lang, p);
   const base = siteUrl(s);
-  const pref = jar.get("swarm_theme")?.value;
-  const theme = pref === "white" || pref === "cream" ? pref : s.site_theme === "white" ? "white" : "cream";
 
   const L = {
     home: t("global.nav.home"), about: t("global.nav.about"), bschool: t("global.nav.bschool"), workshop: t("global.nav.workshop"),
@@ -86,11 +95,20 @@ export default async function SiteLayout({ children, params }: { children: React
           <script dangerouslySetInnerHTML={{ __html: `!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${tiktok}');ttq.page();}(window,document,'ttq');` }} />
         ) : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(org)} />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var h=document.documentElement;setTimeout(function(){h.classList.add('is-ready');if(!window.__swarmFx)h.classList.add('fx-off');},2500);})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var h=document.documentElement;setTimeout(function(){h.classList.add('is-ready');if(!window.__swarmFx)h.classList.add('fx-off');},${classic ? 3500 : 2500});})();` }} />
       </head>
       <body>
-        <Motion />
+        {classic ? (
+          <>
+            <Preloader />
+            <HexField />
+            <div className="grain" aria-hidden />
+            <Cursor />
+            <MotionClassic />
+          </>
+        ) : <Motion />}
         <Header
+          dark={classic}
           lang={lang}
           L={L}
           programs={programs.filter((p) => BSCHOOL.includes(p.category)).map((p) => ({ href: h("/programs/" + p.slug), title: pick(p, "title", lang), tagline: pick(p, "tagline", lang), category: p.category }))}
@@ -102,8 +120,11 @@ export default async function SiteLayout({ children, params }: { children: React
           } : null}
           links={{ home: h("/"), about: h("/about"), bschool: h("/b-school"), workshop: h("/workshop"), rnd: h("/research"), community: h("/community"), contact: h("/contact") }}
         />
-        <main id="main">{children}</main>
-        <Footer lang={lang} t={t} s={s} programs={programs.map((p) => ({ slug: p.slug, title: pick(p, "title", lang) }))} />
+        <main id="main">
+          {classic && <BeeJourney />}
+          {children}
+        </main>
+        <Footer dark={classic} lang={lang} t={t} s={s} programs={programs.map((p) => ({ slug: p.slug, title: pick(p, "title", lang) }))} />
         <ChatWidget
           lang={lang}
           whatsapp={s.whatsapp}

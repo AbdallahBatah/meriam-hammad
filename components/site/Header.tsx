@@ -12,6 +12,7 @@ export type HeaderProps = {
   programs: ProgLink[];
   next: null | { href: string; title: string; when: string; price: string; image: string };
   links: { home: string; about: string; bschool: string; workshop: string; rnd: string; community: string; contact: string };
+  dark?: boolean;
 };
 
 export default function Header(p: HeaderProps) {
@@ -57,7 +58,7 @@ export default function Header(p: HeaderProps) {
       <header className={`hdr${scrolled ? " is-scrolled" : ""}${open ? " mega-open" : ""}`}>
         <div className="container hdr__in">
           <Link href={p.links.home} className="hdr__logo" aria-label="The Swarm by Meriem — home">
-            <img src="/brand/horizontal-green.svg" alt="The Swarm by Meriem" width={190} height={61} />
+            <img src={p.dark ? "/brand/horizontal-cream.svg" : "/brand/horizontal-green.svg"} alt="The Swarm by Meriem" width={190} height={61} />
           </Link>
           <nav className="nav" aria-label="Main">
             {items.map(([h, label]) =>

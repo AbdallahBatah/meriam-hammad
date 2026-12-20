@@ -1,0 +1,46 @@
+/* Generated from styles/shared.css by scripts/build-themes.py — edit the source, not this file. */
+html[data-theme] .nav__btn.is-active { color: var(--honey); }
+html[data-theme] .nav__btn.is-active::after { content: ""; position: absolute; inset-inline: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--honey); }
+html[data-theme] .nav__btn { position: relative; font-size: 14px; padding: 10px 12px; }
+html[data-theme] .mega__when { display: flex; gap: 8px; align-items: center; color: var(--cream-2); font-size: 14px; }
+@media (max-width: 1240px) {
+html[data-theme] .nav, html[data-theme] .hdr__actions .hdr__contact { display: none; }
+html[data-theme] .burger { display: block; }
+html[data-theme] .hdr__actions { margin-inline-start: auto; }
+}
+html[data-theme] .mmenu > a.mmenu__top { border-bottom: 1px solid var(--line); }
+html[data-theme] .gstrip { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 14px; }
+html[data-theme] .gstrip figure { margin: 0; position: relative; border-radius: 20px; overflow: hidden; background: var(--ink-4); }
+html[data-theme] .gstrip figure:first-child { grid-row: span 2; }
+html[data-theme] .gstrip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+html[data-theme] .gstrip figure:hover img { transform: scale(1.04); }
+html[data-theme] .gstrip figcaption { position: absolute; inset-inline-start: 14px; bottom: 14px; background: rgba(var(--bg-rgb), 0.92); color: var(--cream); padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+@media (max-width: 760px) {
+html[data-theme] .gstrip { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; }
+html[data-theme] .gstrip figure:first-child { grid-column: span 2; grid-row: auto; }
+}
+html[data-theme] .inq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+html[data-theme] .inq-foot { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; }
+html[data-theme] .inq-note { font-size: 13.5px; margin: 0; max-width: 46ch; }
+html[data-theme] .inq-done { text-align: center; padding: 20px 10px; display: grid; justify-items: center; gap: 10px; }
+html[data-theme] .inq-done__icon { width: 64px; height: 72px; clip-path: var(--hex-v); background: var(--honey); color: var(--ink); display: grid; place-items: center; }
+html[data-theme] .inq-done__icon svg { width: 28px; }
+html[data-theme] .inq-done h3 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 6px 0 0; }
+html[data-theme] .inq-done p { margin: 0 0 8px; color: var(--cream-2); max-width: 44ch; }
+@media (max-width: 900px) {
+html[data-theme] .inq { grid-template-columns: 1fr; }
+}
+html[data-theme] .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+html[data-theme] .card { background: var(--ink-3); border: 1px solid var(--line); border-radius: 22px; padding: 28px; box-shadow: 0 18px 44px -34px rgba(40, 45, 30, 0.4); }
+html[data-theme] .card i { width: 52px; height: 58px; clip-path: var(--hex-v); background: rgba(var(--accent-rgb), 0.1); color: var(--honey); display: grid; place-items: center; margin-bottom: 18px; }
+html[data-theme] .card i svg { width: 24px; height: 24px; }
+html[data-theme] .card h3 { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1.12; margin: 0 0 8px; }
+html[data-theme][lang="ar"] .card h3 { font-weight: 500; }
+html[data-theme] .card p { margin: 0; color: var(--cream-2); font-size: 15px; }
+html[data-theme] .draft-tag { display: inline-flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--amber); border: 1px dashed rgba(var(--accent-rgb), 0.35); padding: 5px 11px; border-radius: 8px; }
+html[data-theme] .checks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+html[data-theme] .checks li { display: flex; gap: 12px; color: var(--cream-2); }
+html[data-theme] .checks li::before { content: ""; flex: none; width: 10px; height: 11px; margin-top: 8px; background: var(--amber); clip-path: var(--hex-v); }
+html[data-theme] .ftr a.btn { color: var(--fg); }
+html[data-theme] .ftr a.btn:hover { color: var(--ink); }
+html[data-theme] .pgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }

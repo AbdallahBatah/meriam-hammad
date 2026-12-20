@@ -3,7 +3,7 @@ import { href, type Lang } from "@/lib/i18n";
 import type { T } from "@/lib/content";
 import { Facebook, Instagram, LinkedIn, Mail, Phone, TikTok, WhatsApp, YouTube } from "../icons";
 
-export default function Footer({ lang, t, s, programs }: { lang: Lang; t: T; s: Record<string, string>; programs: { slug: string; title: string }[] }) {
+export default function Footer({ lang, t, s, programs, dark = false }: { lang: Lang; t: T; s: Record<string, string>; programs: { slug: string; title: string }[]; dark?: boolean }) {
   const h = (p: string) => href(lang, p);
   const socials: Array<[string, React.ReactNode, string]> = [
     [s.instagram, <Instagram key="i" />, "Instagram"], [s.facebook, <Facebook key="f" />, "Facebook"], [s.linkedin, <LinkedIn key="l" />, "LinkedIn"],
@@ -14,7 +14,7 @@ export default function Footer({ lang, t, s, programs }: { lang: Lang; t: T; s: 
       <div className="container">
         <div className="ftr__grid">
           <div className="ftr__about">
-            <img src="/brand/stacked-green.svg" alt="The Swarm by Meriem" width={150} height={135} style={{ height: 96 }} />
+            <img src={dark ? "/brand/stacked-cream.svg" : "/brand/stacked-green.svg"} alt="The Swarm by Meriem" width={150} height={135} style={{ height: 96 }} />
             <p>{t("global.footer.line")}</p>
             <div className="socials">
               <a href={`https://wa.me/${s.whatsapp}`} aria-label="WhatsApp" target="_blank" rel="noopener"><WhatsApp /></a>

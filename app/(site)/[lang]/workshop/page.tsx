@@ -27,7 +27,7 @@ export default async function Workshop({ params }: P) {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container split" style={{ alignItems: "start" }}>
-          <div>
+          <div data-bee-stop="left">
             <span className="eyebrow">{t("workshop.what.label")}</span>
             <ul className="checks">{[1, 2, 3, 4].map((i) => <li key={i}>{t(`workshop.what.${i}`)}</li>)}</ul>
           </div>
@@ -52,7 +52,7 @@ export default async function Workshop({ params }: P) {
 
       <section className="section band" id="enquire">
         <div className="container inq">
-          <div>
+          <div data-bee-stop="left">
             <span className="eyebrow">{t("global.nav.workshop")}</span>
             <h2 className="display d-l" style={{ margin: "18px 0" }}>{t("workshop.inquiry.title")}</h2>
             <p className="lead">{t("workshop.inquiry.text")}</p>
