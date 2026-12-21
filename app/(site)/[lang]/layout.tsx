@@ -32,7 +32,7 @@ export async function generateViewport(): Promise<Viewport> {
   return { themeColor: theme === "classic" ? "#0a0b08" : theme === "white" ? "#ffffff" : "#f6f1e4", width: "device-width", initialScale: 1 };
 }
 
-const BSCHOOL = ["training", "tasting", "school"];
+const BSCHOOL = ["training", "tasting"]; // professional courses in the BeeSchool menu
 const clean = (v: string, re: RegExp) => (v || "").replace(re, "");
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
@@ -46,7 +46,7 @@ export default async function SiteLayout({ children, params }: { children: React
 
   const L = {
     home: t("global.nav.home"), about: t("global.nav.about"), bschool: t("global.nav.bschool"), workshop: t("global.nav.workshop"),
-    rnd: t("global.nav.rnd"), community: t("global.nav.community"), contact: t("global.nav.contact"), switch: t("global.lang.switch"),
+    rnd: t("global.nav.rnd"), giftshop: t("global.nav.giftshop"), community: t("global.nav.community"), contact: t("global.nav.contact"), switch: t("global.lang.switch"),
     programmesTitle: t("global.mega.programmes.title"), programmesIntro: t("global.mega.programmes.intro"), next: t("global.mega.next"),
     ask: t("global.mega.ask"), askCta: t("global.mega.askcta"), overview: lang === "ar" ? "نظرة على مدرسة النحل" : "B School overview",
   };
@@ -111,14 +111,18 @@ export default async function SiteLayout({ children, params }: { children: React
           dark={classic}
           lang={lang}
           L={L}
-          programs={programs.filter((p) => BSCHOOL.includes(p.category)).map((p) => ({ href: h("/programs/" + p.slug), title: pick(p, "title", lang), tagline: pick(p, "tagline", lang), category: p.category }))}
+          programs={[
+            ...programs.filter((p) => BSCHOOL.includes(p.category)).map((p) => ({ href: h("/programs/" + p.slug), title: pick(p, "title", lang), tagline: pick(p, "tagline", lang), category: p.category })),
+            { href: h("/b-school") + "#host", title: t("global.nav.hosting"), tagline: t("bschool.host.1").split(":")[0], category: "community" },
+            { href: h("/b-school") + "#schools", title: t("bschool.schools.label"), tagline: t("home.pillar.school.d"), category: "school" },
+          ]}
           next={next ? {
             href: h("/programs/" + next.slug), title: lang === "ar" ? next.title_ar : next.title_en,
             when: fmtRange(next.start_date, next.end_date, lang),
             price: money(next.discount_price ?? next.price, lang) + (next.discount_price ? ` · ${lang === "ar" ? next.discount_label_ar : next.discount_label_en}` : ""),
             image: t("img.home.training"),
           } : null}
-          links={{ home: h("/"), about: h("/about"), bschool: h("/b-school"), workshop: h("/workshop"), rnd: h("/research"), community: h("/community"), contact: h("/contact") }}
+          links={{ home: h("/"), about: h("/about"), bschool: h("/b-school"), workshop: h("/workshop"), rnd: h("/research"), giftshop: h("/gift-shop"), community: h("/community"), contact: h("/contact") }}
         />
         <main id="main">
           {classic && <BeeJourney />}

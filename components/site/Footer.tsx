@@ -33,6 +33,7 @@ export default function Footer({ lang, t, s, programs, dark = false }: { lang: L
               <li><Link href={h("/b-school")}>{t("global.nav.bschool")}</Link></li>
               <li><Link href={h("/workshop")}>{t("global.nav.workshop")}</Link></li>
               <li><Link href={h("/research")}>{t("global.nav.rnd")}</Link></li>
+              <li><Link href={h("/gift-shop")}>{t("global.nav.giftshop")}</Link></li>
               <li><Link href={h("/community")}>{t("global.nav.community")}</Link></li>
               <li><Link href={h("/gallery")}>{t("global.link.gallery")}</Link></li>
               <li><Link href={h("/blog")}>{t("global.link.journal")}</Link></li>

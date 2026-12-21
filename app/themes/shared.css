@@ -1,9 +1,10 @@
 /* Generated from styles/shared.css by scripts/build-themes.py — edit the source, not this file. */
 html[data-theme] .nav__btn.is-active { color: var(--honey); }
 html[data-theme] .nav__btn.is-active::after { content: ""; position: absolute; inset-inline: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--honey); }
-html[data-theme] .nav__btn { position: relative; font-size: 14px; padding: 10px 12px; }
+html[data-theme] .nav__btn { position: relative; font-size: 14px; padding: 10px 10px; white-space: nowrap; }
+html[data-theme][lang="ar"] .nav__btn { font-size: 15px; padding: 10px 9px; }
 html[data-theme] .mega__when { display: flex; gap: 8px; align-items: center; color: var(--cream-2); font-size: 14px; }
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
 html[data-theme] .nav, html[data-theme] .hdr__actions .hdr__contact { display: none; }
 html[data-theme] .burger { display: block; }
 html[data-theme] .hdr__actions { margin-inline-start: auto; }
@@ -44,3 +45,37 @@ html[data-theme] .checks li::before { content: ""; flex: none; width: 10px; heig
 html[data-theme] .ftr a.btn { color: var(--fg); }
 html[data-theme] .ftr a.btn:hover { color: var(--ink); }
 html[data-theme] .pgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+html[data-theme] .pstrip-wrap { display: grid; gap: 22px; }
+html[data-theme] .pstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+html[data-theme] .pstrip figure { margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ink-2); }
+html[data-theme] .pstrip--tall figure { aspect-ratio: 3 / 4; }
+html[data-theme] .pstrip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+html[data-theme] .pstrip figure:hover img { transform: scale(1.04); }
+@media (max-width: 760px) {
+html[data-theme] .pstrip { grid-template-columns: 1fr 1fr; gap: 10px; }
+html[data-theme] .pstrip figure { border-radius: 14px; }
+}
+html[data-theme] .pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+html[data-theme] .pcard2 { background: var(--ink-3); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+html[data-theme] .pcard2 figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+html[data-theme] .pcard2 img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+html[data-theme] .pcard2:hover img { transform: scale(1.05); }
+html[data-theme] .pcard2 > div { padding: 22px 22px 26px; display: grid; gap: 8px; }
+html[data-theme] .pcard2 h3 { font-family: var(--f-display); font-weight: 400; font-size: 25px; line-height: 1.15; margin: 0; }
+html[data-theme][lang="ar"] .pcard2 h3 { font-weight: 500; font-size: 23px; }
+html[data-theme] .pcard2 p { margin: 0; color: var(--cream-2); font-size: 15px; }
+html[data-theme] .media-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+html[data-theme] .media-split--rev > :first-child { order: 2; }
+html[data-theme] .media-split__img { border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 3.4; }
+html[data-theme] .media-split__img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) {
+html[data-theme] .media-split { grid-template-columns: 1fr; }
+html[data-theme] .media-split--rev > :first-child { order: 0; }
+}
+html[data-theme] .sublist { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+html[data-theme] .sublist li { display: flex; gap: 12px; color: var(--cream-2); }
+html[data-theme] .sublist li::before { content: ""; flex: none; width: 10px; height: 11px; margin-top: 8px; background: var(--honey); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+html[data-theme] .soon { display: inline-flex; gap: 10px; align-items: center; padding: 12px 18px; border-radius: 14px; border: 1px dashed var(--line-2); color: var(--cream-2); font-size: 15px; }
+html[data-theme] .soon b { color: var(--honey); font-weight: 600; }
+html[data-theme] .vision { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--line); max-width: 860px; display: grid; gap: 12px; }
+html[data-theme] .media-split .pstrip { grid-template-columns: 1fr 1fr; }

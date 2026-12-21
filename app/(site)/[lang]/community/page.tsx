@@ -6,7 +6,7 @@ import { href, type Lang } from "@/lib/i18n";
 import { inquiryLabels } from "@/lib/inquiry";
 import PageHero from "@/components/site/PageHero";
 import InquiryForm from "@/components/site/InquiryForm";
-import { Arrow, Leaf, Users, School, Gift } from "@/components/icons";
+import { Arrow } from "@/components/icons";
 
 type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { lang } = await params; return buildMeta(lang, "/community"); }
@@ -15,11 +15,9 @@ export default async function Community({ params }: P) {
   const { lang } = await params;
   const [t, s] = await Promise.all([getT(lang), getSettings()]);
   const h = (p: string) => href(lang, p);
-  const icons = [Leaf, Users, School, Gift];
   const options = [
-    { value: "community", label: t("global.nav.community"), type: "community" },
-    { value: "partnership", label: t("contact.topic.partnership"), type: "partnership" },
-    { value: "csr", label: t("community.c4.t"), type: "partnership" },
+    { value: "membership", label: t("contact.topic.membership"), type: "membership" },
+    ...[1, 2, 3].map((i) => ({ value: "c" + i, label: t(`community.c${i}.t`), type: "membership" })),
     { value: "other", label: t("inquiry.other"), type: "contact" },
   ];
   return (
@@ -31,13 +29,16 @@ export default async function Community({ params }: P) {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <span className="draft-tag" data-bee-stop="right">{t("community.draft")}</span>
-          <div className="cards" style={{ marginTop: 26 }} data-stagger>
-            {[1, 2, 3, 4].map((i) => {
-              const I = icons[i - 1];
-              return <div className="card" key={i}><i><I /></i><h3>{t(`community.c${i}.t`)}</h3><p>{t(`community.c${i}.d`)}</p></div>;
-            })}
+          <div className="shead" data-bee-stop="right"><div><span className="eyebrow">{t("community.benefits.label")}</span></div></div>
+          <div className="pcards" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))" }} data-stagger>
+            {[1, 2, 3].map((i) => (
+              <a href="#enquire" className="pcard2" key={i} data-pick={"c" + i}>
+                <figure><img src={t(`img.community.c${i}`)} alt={t(`community.c${i}.t`)} loading="lazy" /></figure>
+                <div><h3>{t(`community.c${i}.t`)}</h3><p>{t(`community.c${i}.d`)}</p></div>
+              </a>
+            ))}
           </div>
+          <p className="soon" style={{ marginTop: 28 }} data-reveal><b>{t("community.future.label")}</b> {t("community.future.text")}</p>
         </div>
       </section>
 
@@ -52,7 +53,7 @@ export default async function Community({ params }: P) {
             <h2 className="display d-l" style={{ margin: "18px 0" }}>{t("community.inquiry.title")}</h2>
             <p className="lead">{t("community.inquiry.text")}</p>
           </div>
-          <div className="panel"><InquiryForm lang={lang} L={inquiryLabels(t, lang)} whatsapp={s.whatsapp} source="community" options={options} showDate={false} showGroup={false} showOrg /></div>
+          <div className="panel"><InquiryForm lang={lang} L={inquiryLabels(t, lang)} whatsapp={s.whatsapp} source="community" options={options} showDate={false} showGroup={false} /></div>
         </div>
       </section>
     </>

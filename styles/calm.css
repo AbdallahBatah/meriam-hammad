@@ -933,3 +933,5 @@ html[dir="rtl"] .album__card:nth-child(4) { transform: rotate(-6deg) translateX(
 .mega__feature, .mega__feature h4, .mega__feature .mega__when { color: #fff; }
 .mega__feature .tag { color: #e6dcbf; }
 .mega__feature .pill { background: rgba(255, 255, 255, 0.92); color: #1f2417; border-color: transparent; }
+
+.pgrid.pgrid--5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }

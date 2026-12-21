@@ -9,6 +9,7 @@ import { getSettings, siteUrl } from "@/lib/settings";
 import { md, lines, plain } from "@/lib/md";
 import { Arrow, WhatsApp } from "@/components/icons";
 import InquiryForm from "@/components/site/InquiryForm";
+import PhotoStrip from "@/components/site/PhotoStrip";
 import { inquiryLabels, programOptions } from "@/lib/inquiry";
 import { getPrograms } from "@/lib/data";
 
@@ -33,6 +34,7 @@ export default async function ProgramPage({ params }: P) {
   const ctaLabel = p.booking_mode === "book" ? t("global.cta.book") : p.booking_mode === "request" ? t("global.cta.brochure") : t("global.cta.enquire");
   const ctaHref = p.booking_mode === "enquire" ? "#enquire" : h(`/book?program=${p.slug}`);
   const allPrograms = await getPrograms();
+  const photoSet = p.slug.includes("relocation") ? "relocation" : ["training", "tasting", "school", "workshop", "event"].includes(p.category) ? p.category : "training";
   const crumbParent = p.category === "workshop" || p.category === "event" ? ["/workshop", t("global.nav.workshop")] : ["/b-school", t("global.nav.bschool")];
 
   const ld = {
@@ -57,7 +59,7 @@ export default async function ProgramPage({ params }: P) {
               <a href="#enquire" className="btn"><WhatsApp width={18} /> {t("global.cta.whatsapp")}</a>
             </div>
           </div>
-          <div className="phero__hex" data-reveal="scale"><img src={p.image || "/img/comb-01.jpg"} alt={pick(p, "title", lang)} /></div>
+          <div className="phero__hex" data-reveal="scale"><img src={p.image || "/img/course-frame-held.jpg"} alt={pick(p, "title", lang)} /></div>
         </div>
       </section>
 
@@ -67,7 +69,7 @@ export default async function ProgramPage({ params }: P) {
             <div className="prose" dangerouslySetInnerHTML={{ __html: md(pick(p, "body", lang)) }} />
             {lines(pick(p, "includes", lang)).length > 0 && (
               <div style={{ marginTop: 50 }}>
-                <span className="eyebrow">{lang === "ar" ? "ماذا يتضمن" : "What's included"}</span>
+                <span className="eyebrow">{p.category === "training" || p.category === "tasting" ? t("programme.outcomes") : lang === "ar" ? "ماذا يتضمن" : "What's included"}</span>
                 <ul className="ticks" style={{ marginTop: 24 }}>{lines(pick(p, "includes", lang)).map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
             )}
@@ -112,6 +114,12 @@ export default async function ProgramPage({ params }: P) {
             <Link href={ctaHref} className="btn btn--honey" style={{ width: "100%", justifyContent: "center" }}>{ctaLabel} <Arrow /></Link>
             <button type="button" className="link-arrow" style={{ marginTop: 18 }} data-open-chat>{t("global.mega.ask")}</button>
           </aside>
+        </div>
+      </section>
+      {/* Photos from previous sessions of this kind of programme (editable in Admin → Content → img.prog.*) */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container" data-bee-stop="right">
+          <PhotoStrip label={t("programme.photos")} images={[1, 2, 3, 4].map((i) => ({ src: t(`img.prog.${photoSet}.${i}`) }))} />
         </div>
       </section>
       <section className="section band" id="enquire">

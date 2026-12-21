@@ -35,6 +35,17 @@ export default function InquiryForm({ lang, L, options, initial, whatsapp, sourc
     });
   }, []);
 
+  // Links marked data-pick="<option value>" (e.g. experience cards) preselect that option here.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("[data-pick]") as HTMLElement | null;
+      const sel = form.current?.elements.namedItem("interest") as HTMLSelectElement | null;
+      if (a && sel && options.some((o) => o.value === a.dataset.pick)) sel.value = a.dataset.pick!;
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [options]);
+
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);

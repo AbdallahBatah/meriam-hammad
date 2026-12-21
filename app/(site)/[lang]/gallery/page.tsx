@@ -16,8 +16,8 @@ export default async function Gallery({ params }: P) {
   const items = await getGallery();
   const ar = lang === "ar";
   const cats: [string, string][] = [
-    ["apiaries", ar ? "المناحل" : "Apiaries"], ["training", ar ? "التدريب" : "Training"], ["school", ar ? "الزيارات المدرسية" : "School visits"],
-    ["events", ar ? "الفعاليات" : "Events"], ["community", ar ? "المجتمع" : "Community"], ["founder", ar ? "المؤسِّسة" : "Founder"],
+    ["training", ar ? "الدورات" : "Courses"], ["events", ar ? "الورش والفعاليات" : "Workshops & events"], ["school", ar ? "الأطفال والمدارس" : "Kids & schools"],
+    ["honey", ar ? "العسل" : "Honey"], ["apiaries", ar ? "المناحل" : "Apiaries"], ["community", ar ? "المجتمع" : "Community"], ["founder", ar ? "المؤسِّسة" : "Founder"],
   ];
   return (
     <>

@@ -23,7 +23,7 @@ export default async function Blog({ params }: P) {
             <div className="bgrid" data-stagger>
               {posts.map((p) => (
                 <Link key={p.id} href={h("/blog/" + p.slug)} className="bcard">
-                  <div className="bcard__img"><img src={p.cover || "/img/comb-02.jpg"} alt="" loading="lazy" /></div>
+                  <div className="bcard__img"><img src={p.cover || "/img/frame-closeup.jpg"} alt="" loading="lazy" /></div>
                   <time dateTime={p.published_at}>{fmtDate(p.published_at, lang)}</time>
                   <h3>{pick(p, "title", lang)}</h3>
                   <p>{pick(p, "excerpt", lang)}</p>

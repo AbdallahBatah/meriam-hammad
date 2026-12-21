@@ -5,7 +5,7 @@ import { getSettings } from "@/lib/settings";
 import { href, type Lang } from "@/lib/i18n";
 import PageHero from "@/components/site/PageHero";
 import InquiryForm from "@/components/site/InquiryForm";
-import { inquiryLabels, programOptions } from "@/lib/inquiry";
+import { inquiryLabels, programOptions, contactOptions } from "@/lib/inquiry";
 import { getPrograms } from "@/lib/data";
 import { Clock, Mail, Phone, Pin, WhatsApp } from "@/components/icons";
 
@@ -18,13 +18,13 @@ export default async function Contact({ params, searchParams }: P) {
   const [t, s, programs] = await Promise.all([getT(lang), getSettings(), getPrograms()]);
   const h = (p: string) => href(lang, p);
   const ar = lang === "ar";
-  const options = [
-    ...programOptions(programs, lang, t).filter((o) => o.value !== "other"),
-    { value: "community", label: t("global.nav.community"), type: "community" },
-    { value: "partnership", label: t("contact.topic.partnership"), type: "partnership" },
-    { value: "other", label: t("inquiry.other"), type: "contact" },
-  ];
-  const initial = sp.program ? "p:" + sp.program : undefined;
+  // Topics from the site structure; a programme passed as ?program= is added and preselected.
+  const prog = sp.program ? programOptions(programs, lang, t).find((o) => o.value === "p:" + sp.program) : undefined;
+  const topics = contactOptions(t);
+  const options = [...(prog ? [prog] : []), ...topics];
+  const alias: Record<string, string> = { partnership: "research", relocation: "course", training: "course", event: "corporate", community: "membership" };
+  const topic = sp.topic ? alias[sp.topic] || sp.topic : undefined;
+  const initial = prog ? prog.value : topics.some((o) => o.value === topic) ? topic : undefined;
   return (
     <>
       <PageHero label={t("contact.hero.label")} title={t("contact.hero.title")} text={t("contact.hero.text")} crumbs={[{ href: h("/"), label: t("global.brand") }, { href: h("/contact"), label: t("contact.hero.label") }]} />

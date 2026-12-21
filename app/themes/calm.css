@@ -842,3 +842,4 @@ html:not([data-theme="classic"]) .mega__feature::after { background: linear-grad
 html:not([data-theme="classic"]) .mega__feature, html:not([data-theme="classic"]) .mega__feature h4, html:not([data-theme="classic"]) .mega__feature .mega__when { color: #fff; }
 html:not([data-theme="classic"]) .mega__feature .tag { color: #e6dcbf; }
 html:not([data-theme="classic"]) .mega__feature .pill { background: rgba(255, 255, 255, 0.92); color: #1f2417; border-color: transparent; }
+html:not([data-theme="classic"]) .pgrid.pgrid--5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }

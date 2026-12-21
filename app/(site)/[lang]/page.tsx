@@ -32,12 +32,12 @@ export default async function Home({ params }: P) {
   const ar = lang === "ar";
 
   const pillars: Array<[string, string, string, string]> = [
-    ["training", "home.pillar.training", "/programs/certified-beekeeping-training", "img.home.hero.1"],
-    ["tasting", "home.pillar.tasting", "/programs/honey-tasting", "img.home.hero.2"],
-    ["relocation", "home.pillar.relocation", "/programs/ethical-swarm-relocation-training", "img.home.hero.3"],
-    ["school", "home.pillar.school", "/programs/bees-school-visit", "img.home.school.1"],
-    ["workshop", "home.pillar.workshops", "/workshop", "img.home.hero.5"],
-    ["users", "home.pillar.community", "/community", "img.home.hero.4"],
+    ["training", "home.pillar.courses", "/b-school#courses", "img.pillar.courses"],
+    ["community", "home.pillar.hosting", "/b-school#host", "img.pillar.hosting"],
+    ["school", "home.pillar.school", "/b-school#schools", "img.pillar.school"],
+    ["workshop", "home.pillar.workshops", "/workshop", "img.pillar.workshops"],
+    ["research", "home.pillar.research", "/research", "img.pillar.research"],
+    ["event", "home.pillar.gift", "/gift-shop", "img.pillar.gift"],
   ];
 
   return (
@@ -262,11 +262,11 @@ export default async function Home({ params }: P) {
             </div>
           </div>
           <PathList preview={fx} items={[
-            { href: h("/b-school"), title: t("home.path1.t"), text: t("home.path1.d"), image: t("img.home.hero.1") },
-            { href: h("/programs/bees-school-visit"), title: t("home.path2.t"), text: t("home.path2.d"), image: t("img.home.school.1") },
-            { href: h("/workshop"), title: t("home.path3.t"), text: t("home.path3.d"), image: t("img.home.hero.3") },
-            { href: h("/programs/ethical-swarm-relocation-training"), title: t("home.path4.t"), text: t("home.path4.d"), image: t("img.home.hero.2") },
-            { href: h("/research"), title: t("home.path5.t"), text: t("home.path5.d"), image: t("img.founder") },
+            { href: h("/b-school#courses"), title: t("home.path1.t"), text: t("home.path1.d"), image: t("img.bschool.hero") },
+            { href: h("/b-school#schools"), title: t("home.path2.t"), text: t("home.path2.d"), image: t("img.home.school.1") },
+            { href: h("/workshop"), title: t("home.path3.t"), text: t("home.path3.d"), image: t("img.workshop.hero") },
+            { href: h("/b-school#host"), title: t("home.path4.t"), text: t("home.path4.d"), image: t("img.bschool.host") },
+            { href: h("/community"), title: t("home.path5.t"), text: t("home.path5.d"), image: t("img.community.hero") },
           ]} />
         </div>
       </section>

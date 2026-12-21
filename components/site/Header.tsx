@@ -11,7 +11,7 @@ export type HeaderProps = {
   L: Record<string, string>;
   programs: ProgLink[];
   next: null | { href: string; title: string; when: string; price: string; image: string };
-  links: { home: string; about: string; bschool: string; workshop: string; rnd: string; community: string; contact: string };
+  links: { home: string; about: string; bschool: string; workshop: string; rnd: string; giftshop: string; community: string; contact: string };
   dark?: boolean;
 };
 
@@ -49,7 +49,7 @@ export default function Header(p: HeaderProps) {
 
   const items: Array<[string, string]> = [
     [p.links.home, L.home], [p.links.about, L.about], ["#bschool", L.bschool],
-    [p.links.workshop, L.workshop], [p.links.rnd, L.rnd], [p.links.community, L.community],
+    [p.links.workshop, L.workshop], [p.links.rnd, L.rnd], [p.links.giftshop, L.giftshop], [p.links.community, L.community],
   ];
 
   return (
@@ -128,6 +128,7 @@ export default function Header(p: HeaderProps) {
         </details>
         <Link className="mmenu__top" href={p.links.workshop}>{L.workshop}</Link>
         <Link className="mmenu__top" href={p.links.rnd}>{L.rnd}</Link>
+        <Link className="mmenu__top" href={p.links.giftshop}>{L.giftshop}</Link>
         <Link className="mmenu__top" href={p.links.community}>{L.community}</Link>
         <div className="mmenu__foot">
           <Link href={p.links.contact} className="btn btn--honey">{L.contact} <Arrow /></Link>

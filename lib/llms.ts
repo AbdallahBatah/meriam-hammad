@@ -18,8 +18,8 @@ export async function autoLlms() {
     L.push(`- [${p.title_en}](${base}${href("en", "/programs/" + p.slug)}): ${plain(p.summary_en)}${sess ? ` Dates: ${sess}.` : ""}`);
   }
   L.push("", "## Key pages", "",
-    `- [About & founder](${base}/about)`, `- [B School — The Bees School UAE](${base}/b-school)`, `- [Workshop](${base}/workshop)`,
-    `- [Research & Development](${base}/research)`, `- [Community Engagement](${base}/community)`, `- [Book a programme](${base}/book)`, `- [Contact](${base}/contact)`, `- [Arabic site](${base}/ar)`, "");
+    `- [About & founder](${base}/about)`, `- [The Swarm BeeSchool — professional courses, host beehives, school education](${base}/b-school)`, `- [Workshops & experiences — individual and corporate](${base}/workshop)`,
+    `- [Research & innovation](${base}/research)`, `- [Gift Shop — honey boxes and corporate gifts](${base}/gift-shop)`, `- [Community & Membership](${base}/community)`, `- [Book a programme](${base}/book)`, `- [Contact](${base}/contact)`, `- [Arabic site](${base}/ar)`, "");
   if (posts.length) { L.push("## Articles", ""); for (const p of posts) L.push(`- [${p.title_en}](${base}/blog/${p.slug}): ${p.excerpt_en}`); L.push(""); }
   L.push("## FAQ", ""); for (const f of faqs) L.push(`- **${f.q_en}** ${f.a_en}`);
   L.push("", "## Contact", "", `- WhatsApp / phone: ${s.contact_phone}`, `- Email: ${s.contact_email}`);

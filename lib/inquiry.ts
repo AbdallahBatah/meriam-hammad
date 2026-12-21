@@ -23,3 +23,19 @@ export function programOptions(programs: Program[], lang: Lang, t: T) {
     { value: "other", label: t("inquiry.other"), type: "contact" },
   ];
 }
+
+/** Topic list for the contact page: general, bookings, hosting, gifts, research and membership. */
+export function contactOptions(t: T) {
+  const o = (value: string, key: string, type: string) => ({ value, label: t(key), type });
+  return [
+    o("general", "contact.topic.general", "contact"),
+    o("course", "contact.topic.course", "training"),
+    o("school", "contact.topic.schoolbooking", "school"),
+    o("workshop", "contact.topic.workshop", "workshop"),
+    o("corporate", "contact.topic.corporate", "event"),
+    o("hosting", "contact.topic.hosting", "hosting"),
+    o("gift", "contact.topic.gift", "gift"),
+    o("research", "contact.topic.research", "research"),
+    o("membership", "contact.topic.membership", "membership"),
+  ];
+}

@@ -8,9 +8,9 @@ export default function ProgramCard({ p, lang, t, h }: { p: Program; lang: Lang;
   const s = p.sessions.find((x) => x.status === "open") || p.sessions[0];
   const pr = unitPrice(p, s);
   return (
-    <Link href={h("/programs/" + p.slug)} className="pcard" data-reveal>
+    <Link href={h("/programs/" + p.slug)} className="pcard">
       <div className="pcard__img">
-        <img src={p.image || "/img/comb-01.jpg"} alt={pick(p, "title", lang)} loading="lazy" />
+        <img src={p.image || "/img/course-frame-held.jpg"} alt={pick(p, "title", lang)} loading="lazy" />
         <span className="pill">{pick(p, "duration", lang)}</span>
       </div>
       <div className="pcard__body">

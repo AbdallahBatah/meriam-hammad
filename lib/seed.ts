@@ -47,10 +47,11 @@ const SETTINGS: Record<string, string> = {
 const SEO: Array<[string, string, string, string, string, string, number]> = [
   ["/", "Home", "The Swarm by Meriem | Beekeeping Training & Bee School UAE", "ذا سوارم من مريم | تدريب تربية النحل ومدرسة النحل في الإمارات", "Certified beekeeping training, The Bees School UAE, workshops, private events and ethical swarm relocation, led by Dr. Meriem Hammal.", "تدريب معتمد في تربية النحل، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة ونقل الطرود بأخلاقيات، بقيادة د. مريم حمّال.", 1],
   ["/about", "About", "About Dr. Meriem Hammal & The Swarm | UAE Beekeeping", "عن ذا سوارم ود. مريم حمّال | ذا سوارم من مريم", "Meet Dr. Meriem Hammal, the “Bee Fairy Lady” — veterinarian and professional beekeeper — and the mission behind The Swarm.", "تعرّف على د. مريم حمّال «جنيّة النحل»، الطبيبة البيطرية ومربية النحل المحترفة، وعلى رسالة ذا سوارم.", 0.8],
-  ["/b-school", "B School", "B School — The Bees School UAE | Courses, Training & Honey Tasting", "مدرسة النحل الإمارات | دورات وتدريب وتذوّق العسل", "Certified beekeeping training, ethical swarm relocation, honey tasting and school visits in the UAE with Dr. Meriem Hammal.", "تدريب معتمد في تربية النحل، ونقل الطرود بأخلاقيات، وتذوّق العسل، وزيارات مدرسية في الإمارات مع د. مريم حمّال.", 0.9],
-  ["/workshop", "Workshop", "Bee Workshops in the UAE | The Swarm by Meriem", "ورش عمل عن النحل في الإمارات | ذا سوارم من مريم", "Hands-on bee workshops for children, families, teams and adults across the UAE. Send your details and continue on WhatsApp.", "ورش تفاعلية عن النحل للأطفال والعائلات والفرق والكبار في الإمارات. أرسل بياناتك وتابع عبر واتساب.", 0.8],
-  ["/community", "Community Engagement", "Community Engagement | The Swarm by Meriem", "المشاركة المجتمعية | ذا سوارم من مريم", "Beekeeping programmes for women in rural areas, youth, schools and CSR partners.", "برامج تربية النحل للنساء في المناطق الريفية والشباب والمدارس وشركاء المسؤولية المجتمعية.", 0.7],
-  ["/research", "Research & Development", "Research & Development | The Swarm by Meriem", "البحث والتطوير | ذا سوارم من مريم", "Research on pollinator health, native bees and food security, and partnerships with government, corporate and research institutions.", "أبحاث في صحة الملقِّحات والنحل المحلي والأمن الغذائي، وشراكات مع الجهات الحكومية والمؤسسات ومراكز الأبحاث.", 0.7],
+  ["/b-school", "BeeSchool", "The Swarm BeeSchool | School of Beekeeping & Pollinator Science UAE", "مدرسة النحل من ذا سوارم | مدرسة تربية النحل وعلوم الملقِّحات في الإمارات", "Professional beekeeping courses, host beehives and school education in the UAE — certified novice course, swarm relocation, queen breeding, royal jelly and honey sensory evaluation.", "دورات مهنية في تربية النحل، واستضافة الخلايا، والتعليم المدرسي في الإمارات: دورة المبتدئين المعتمدة، ونقل الطرود، وتربية الملكات، والغذاء الملكي، والتقييم الحسي للعسل.", 0.9],
+  ["/workshop", "Workshops", "Bee Workshops & Experiences in the UAE | The Swarm by Meriem", "ورش وتجارب النحل في الإمارات | ذا سوارم من مريم", "Meet the Bees, honey extraction, honey tasting, beeswax candle making, kids' workshops and corporate events across the UAE.", "لقاء النحل، واستخلاص العسل، وتذوّق العسل، وصناعة شموع شمع العسل، وورش الأطفال، وفعاليات الشركات في الإمارات.", 0.8],
+  ["/community", "Community & Membership", "Community & Membership | The Swarm by Meriem", "المجتمع والعضوية | ذا سوارم من مريم", "Join a community of bee lovers: field trips to commercial apiaries, guided hive inspections and seasonal honey boxes.", "انضم إلى مجتمع محبي النحل: رحلات ميدانية إلى مناحل تجارية، وفحوصات خلايا موجَّهة، وصناديق عسل موسمية.", 0.7],
+  ["/gift-shop", "Gift Shop", "Honey Gift Shop UAE | Premium Honey Boxes & Corporate Gifts", "متجر هدايا العسل في الإمارات | صناديق عسل فاخرة وهدايا للشركات", "Premium honey boxes, seasonal honey collections, corporate gifts and customised gift boxes from The Swarm by Meriem.", "صناديق عسل فاخرة، ومجموعات عسل موسمية، وهدايا للشركات، وصناديق هدايا حسب الطلب من ذا سوارم من مريم.", 0.7],
+  ["/research", "Research", "Research & Innovation | The Swarm by Meriem", "البحث والابتكار | ذا سوارم من مريم", "Native bee genetics, bees and wellbeing, and AI-supported smart beekeeping — applied research in the UAE.", "جينات النحل المحلي، والنحل وجودة الحياة، وتربية النحل الذكية بدعم الذكاء الاصطناعي؛ بحث تطبيقي في الإمارات.", 0.7],
   ["/gallery", "Gallery", "Gallery | The Swarm by Meriem", "معرض الصور | ذا سوارم من مريم", "Photos from our apiaries, training sessions, school visits and events.", "صور من مناحلنا ودوراتنا التدريبية وزياراتنا المدرسية وفعالياتنا.", 0.6],
   ["/blog", "Journal", "Journal — Notes from the Apiary | The Swarm by Meriem", "المدونة — ملاحظات من المنحل | ذا سوارم من مريم", "Articles about bees, beekeeping in the UAE, pollinators and sustainability.", "مقالات عن النحل وتربيته في الإمارات والملقِّحات والاستدامة.", 0.7],
   ["/contact", "Contact", "Contact The Swarm by Meriem | Bookings & Swarm Help", "تواصل مع ذا سوارم من مريم | الحجوزات والمدارس ونقل الطرود", "Reach our team by WhatsApp, phone or email for training, school visits, events, swarm relocation and partnerships.", "تواصل مع فريقنا عبر واتساب أو الهاتف أو البريد للتدريب والزيارات المدرسية والفعاليات ونقل الطرود والشراكات.", 0.8],
@@ -96,6 +97,8 @@ export async function seed() {
   const posts = await rawQ("SELECT COUNT(*)::int AS n FROM posts");
   if (Number(posts[0].n) === 0) await seedPosts();
 
+  await ensureNewCourses();
+
   const media = await rawQ("SELECT COUNT(*)::int AS n FROM media");
   if (Number(media[0].n) === 0) await seedMedia();
 
@@ -135,6 +138,42 @@ async function migrate() {
     await ensureHoneyTasting();
     await rawQ("INSERT INTO settings(key,value) VALUES('migration','2') ON CONFLICT(key) DO UPDATE SET value='2'");
   }
+  if (v < 3) {
+    // Dec 21 2026: Meriem's structure (BeeSchool, Workshops, Research, Gift Shop, Community & Membership) + real photos.
+    // Only rows that still hold the previous defaults are changed, so edits made in Admin are kept.
+    const ren: Array<[string, string, string, string, string]> = [
+      ["certified-beekeeping-training", "Certified Beekeeping Training", "Certified Novice Beekeeping Course", "الدورة المعتمدة في تربية النحل", "الدورة المعتمدة لمبتدئي تربية النحل"],
+      ["honey-tasting", "Honey Tasting", "Honey Tasting & Sensory Evaluation Techniques", "تذوّق العسل", "تذوّق العسل وتقنيات التقييم الحسي"],
+    ];
+    for (const [slug, oe, ne, oa, na] of ren) {
+      await rawQ("UPDATE programs SET title_en=$2 WHERE slug=$1 AND title_en=$3", [slug, ne, oe]);
+      await rawQ("UPDATE programs SET title_ar=$2 WHERE slug=$1 AND title_ar=$3", [slug, na, oa]);
+    }
+    const oldImg = ["/img/comb-01.jpg", "/img/comb-02.jpg", "/img/comb-03.jpg", "/img/comb-04.jpg", "/img/comb-05.jpg", "/img/comb-06.jpg", "/img/comb-07.jpg", "/img/comb-08.jpg", "/img/comb-09.jpg", "/img/comb-10.jpg", "/img/bees-hand-wide.jpg", "/img/bees-hand-frame.jpg", ""];
+    const progImg: Record<string, string> = {
+      "certified-beekeeping-training": "/img/course-frame-held.jpg", "ethical-swarm-relocation-training": "/img/hand-bees.jpg",
+      "honey-tasting": "/img/honey-jar.jpg", "bees-school-visit": "/img/kids-observation-hive.jpg",
+      "bee-workshops": "/img/kids-candles.jpg", "private-events-csr": "/img/group-mangroves.jpg",
+    };
+    for (const [slug, img] of Object.entries(progImg)) await rawQ("UPDATE programs SET image=$2 WHERE slug=$1 AND image = ANY($3)", [slug, img, oldImg]);
+    const postImg: Record<string, string> = { "what-to-do-when-a-swarm-arrives": "/img/hand-bees.jpg", "why-bees-matter-for-food-security": "/img/honey-frame-drip.jpg" };
+    for (const [slug, img] of Object.entries(postImg)) await rawQ("UPDATE posts SET cover=$2 WHERE slug=$1 AND cover = ANY($3)", [slug, img, oldImg]);
+    await ensureNewCourses();
+    await rawQ("UPDATE projects SET published=FALSE WHERE kind='focus' AND slug IN ('native-bees','pollinator-health','food-security','royal-jelly','community','wellbeing')");
+    await ensureResearchProjects();
+    await rawQ("DELETE FROM media WHERE filename LIKE 'placeholder-%'");
+    await addGalleryPhotos();
+    for (const [path, label, te, ta, de, da, pr] of SEO) {
+      if (!["/b-school", "/workshop", "/community", "/research", "/gift-shop"].includes(path)) continue;
+      await rawQ(
+        `INSERT INTO seo(path,label,title_en,title_ar,desc_en,desc_ar,priority) VALUES($1,$2,$3,$4,$5,$6,$7)
+         ON CONFLICT(path) DO UPDATE SET label=$2,title_en=$3,title_ar=$4,desc_en=$5,desc_ar=$6
+         WHERE seo.label IN ('B School','Workshop','Community Engagement','Research & Development')`,
+        [path, label, te, ta, de, da, pr]
+      );
+    }
+    await rawQ("INSERT INTO settings(key,value) VALUES('migration','3') ON CONFLICT(key) DO UPDATE SET value='3'");
+  }
 }
 
 async function ensureHoneyTasting() {
@@ -143,8 +182,8 @@ async function ensureHoneyTasting() {
   await insertProgram({
     slug: "honey-tasting",
     category: "tasting",
-    title_en: "Honey Tasting",
-    title_ar: "تذوّق العسل",
+    title_en: "Honey Tasting & Sensory Evaluation Techniques",
+    title_ar: "تذوّق العسل وتقنيات التقييم الحسي",
     tagline_en: "Discover honey with all your senses",
     tagline_ar: "اكتشف العسل بكل حواسك",
     summary_en: "A guided tasting that explores the colours, aromas and flavours of different honeys — and what they tell us about flowers, seasons and the bees that made them.",
@@ -157,7 +196,7 @@ async function ensureHoneyTasting() {
     audience_ar: "للكبار والعائلات والمجموعات",
     duration_en: "Details on request",
     duration_ar: "التفاصيل عند الطلب",
-    image: "/img/comb-05.jpg",
+    image: "/img/honey-jar.jpg",
     booking_mode: "enquire",
     sort: 3,
   });
@@ -176,8 +215,8 @@ async function seedPrograms() {
   const cert = await insertProgram({
     slug: "certified-beekeeping-training",
     category: "training",
-    title_en: "Certified Beekeeping Training",
-    title_ar: "الدورة المعتمدة في تربية النحل",
+    title_en: "Certified Novice Beekeeping Course",
+    title_ar: "الدورة المعتمدة لمبتدئي تربية النحل",
     tagline_en: "Five practical Saturdays in the apiary",
     tagline_ar: "خمسة أيام سبت عملية داخل المنحل",
     summary_en:
@@ -196,7 +235,7 @@ async function seedPrograms() {
     audience_ar: "للبالغين · المبتدئون مرحَّب بهم",
     duration_en: "5 Saturdays · practical sessions",
     duration_ar: "5 أيام سبت · جلسات عملية",
-    image: "/img/bees-hand-wide.jpg",
+    image: "/img/course-frame-held.jpg",
     price: 2200,
     discount_price: 1900,
     discount_label_en: "New Year rate",
@@ -233,7 +272,7 @@ async function seedPrograms() {
     audience_ar: "للمختصين ومربي النحل",
     duration_en: "Dates on request",
     duration_ar: "المواعيد عند الطلب",
-    image: "/img/comb-04.jpg",
+    image: "/img/hand-bees.jpg",
     booking_mode: "enquire",
     sort: 2,
   });
@@ -259,7 +298,7 @@ async function seedPrograms() {
     audience_ar: "للمدارس والحضانات والمعلّمين",
     duration_en: "Brochure on request",
     duration_ar: "الكتيّب عند الطلب",
-    image: "/img/comb-08.jpg",
+    image: "/img/kids-observation-hive.jpg",
     booking_mode: "request",
     featured: true,
     sort: 3,
@@ -284,7 +323,7 @@ async function seedPrograms() {
     audience_ar: "للأطفال والعائلات والكبار",
     duration_en: "Brochure on request",
     duration_ar: "الكتيّب عند الطلب",
-    image: "/img/comb-09.jpg",
+    image: "/img/kids-candles.jpg",
     booking_mode: "request",
     sort: 4,
   });
@@ -310,7 +349,7 @@ async function seedPrograms() {
     audience_ar: "للعائلات والشركات",
     duration_en: "On request",
     duration_ar: "عند الطلب",
-    image: "/img/comb-07.jpg",
+    image: "/img/group-mangroves.jpg",
     booking_mode: "request",
     sort: 5,
   });
@@ -333,20 +372,82 @@ async function seedFaqs() {
 }
 
 async function seedProjects() {
-  const P: Array<[string, string, string, string, string, string]> = [
-    ["native-bees", "Native bee species of the UAE", "أنواع النحل المحلية في الإمارات", "Documenting and protecting the bee species that are adapted to the region's climate and flora.", "توثيق أنواع النحل المتكيّفة مع مناخ المنطقة ونباتاتها وحمايتها.", "/img/comb-01.jpg"],
-    ["pollinator-health", "Pollinator health & colony wellbeing", "صحة الملقِّحات ورفاه الطائفة", "A veterinary approach to colony health, pests and disease prevention.", "منهج بيطري في صحة الطوائف والآفات والوقاية من الأمراض.", "/img/comb-02.jpg"],
-    ["food-security", "Bees and food security", "النحل والأمن الغذائي", "Understanding pollination services and their value for agriculture in arid regions.", "فهم خدمات التلقيح وقيمتها للزراعة في المناطق الجافة.", "/img/comb-03.jpg"],
-    ["royal-jelly", "Royal jelly & queen breeding", "الغذاء الملكي وتربية الملكات", "Specialised know-how in queen rearing and royal jelly production.", "خبرة متخصصة في تربية الملكات وإنتاج الغذاء الملكي.", "/img/comb-05.jpg"],
-    ["community", "Community beekeeping & livelihoods", "تربية النحل المجتمعية ومصادر الرزق", "Training women in rural areas and youth to build sustainable income from beekeeping.", "تدريب النساء في المناطق الريفية والشباب لبناء دخل مستدام من تربية النحل.", "/img/comb-07.jpg"],
-    ["wellbeing", "Bees, nature and wellbeing", "النحل والطبيعة وجودة الحياة", "Nature-based experiences around the hive that support mental health and calm.", "تجارب في الطبيعة حول الخلية تدعم الصحة النفسية والهدوء.", "/img/comb-10.jpg"],
+  await ensureResearchProjects();
+}
+
+/** Research & innovation (Dec 2026 structure). Partner names are added in Admin once permissions are confirmed. */
+const RESEARCH: Array<Record<string, string | number>> = [
+  {
+    slug: "native-bee-genetics", sort: 1, image: "/img/hives.jpg",
+    title_en: "Native bee genetics", title_ar: "جينات النحل المحلي",
+    summary_en: "Conservation, genetic selection and breeding of native honeybees adapted to the region's climate and flora.",
+    summary_ar: "حماية نحل العسل المحلي وانتقاؤه وراثيًا وتربيته، بما يلائم مناخ المنطقة ونباتاتها.",
+    body_en: "## Objectives\nTo conserve the native honeybee, understand its genetic diversity and build a selection and breeding programme for calm, resilient colonies adapted to local conditions.\n\n## Approach\nDocumenting native colonies, selecting breeding stock and sharing well-adapted queens with beekeepers in the region.",
+    body_ar: "## الأهداف\nحماية نحل العسل المحلي، وفهم تنوّعه الوراثي، وبناء برنامج انتقاء وتربية لطوائف هادئة وقادرة على التكيّف مع الظروف المحلية.\n\n## المنهج\nتوثيق الطوائف المحلية، وانتقاء سلالات التربية، ومشاركة ملكات متكيّفة مع النحّالين في المنطقة.",
+    status_en: "Research area", status_ar: "مجال بحثي",
+  },
+  {
+    slug: "bees-autism-wellbeing", sort: 2, image: "/img/meriem-frame-smile.jpg",
+    title_en: "Bees, autism & wellbeing", title_ar: "النحل والتوحّد وجودة الحياة",
+    summary_en: "Exploring bee-based sensory experiences and their potential contribution to wellbeing and inclusion.",
+    summary_ar: "استكشاف التجارب الحسية المرتبطة بالنحل وما يمكن أن تقدّمه لجودة الحياة والدمج.",
+    body_en: "## Objectives\nTo design calm, safe sensory experiences around the hive and explore how they may support wellbeing and inclusion, including for people on the autism spectrum.\n\n## Approach\nCarefully structured sessions developed with specialist input, observing comfort, engagement and enjoyment.",
+    body_ar: "## الأهداف\nتصميم تجارب حسية هادئة وآمنة حول الخلية، واستكشاف ما يمكن أن تقدّمه لجودة الحياة والدمج، بما في ذلك لذوي اضطراب طيف التوحّد.\n\n## المنهج\nجلسات منظَّمة بعناية تُعدّ بمشاركة مختصين، مع ملاحظة مستوى الراحة والتفاعل والاستمتاع.",
+    status_en: "Research area", status_ar: "مجال بحثي",
+  },
+  {
+    slug: "ai-smart-beekeeping", sort: 3, image: "/img/meriem-smoker.jpg",
+    title_en: "AI & smart beekeeping", title_ar: "الذكاء الاصطناعي وتربية النحل الذكية",
+    summary_en: "Hive monitoring and data-driven colony management for healthier, better-understood colonies.",
+    summary_ar: "مراقبة الخلايا وإدارة الطوائف بالاعتماد على البيانات، لطوائف أكثر صحة وفهمًا.",
+    body_en: "## Objectives\nTo use sensors and data to follow colony health, activity and conditions inside the hive, and to support timely, better-informed decisions.\n\n## Approach\nPiloting hive-monitoring technology in our apiaries and turning the data into practical guidance for beekeepers.",
+    body_ar: "## الأهداف\nاستخدام المستشعرات والبيانات لمتابعة صحة الطائفة ونشاطها والظروف داخل الخلية، ودعم قرارات أدقّ وفي وقتها.\n\n## المنهج\nتجربة تقنيات مراقبة الخلايا في مناحلنا، وتحويل البيانات إلى إرشادات عملية للنحّالين.",
+    status_en: "Research area", status_ar: "مجال بحثي",
+  },
+];
+
+async function ensureResearchProjects() {
+  for (const p of RESEARCH) {
+    const ex = await rawQ("SELECT 1 FROM projects WHERE slug=$1", [p.slug]);
+    if (ex.length) continue;
+    const keys = [...Object.keys(p), "kind"];
+    await rawQ(`INSERT INTO projects(${keys.join(",")}) VALUES(${keys.map((_, i) => "$" + (i + 1)).join(",")})`, [...Object.values(p), "research"]);
+  }
+}
+
+/** Two professional courses added in the Dec 2026 structure (draft copy; dates and fees set in Admin). */
+async function ensureNewCourses() {
+  const courses: Array<Record<string, unknown>> = [
+    {
+      slug: "queen-breeding-selection", category: "training", sort: 4, image: "/img/frame-closeup.jpg", booking_mode: "enquire",
+      title_en: "Queen Breeding & Selection", title_ar: "تربية الملكات وانتقاؤها",
+      tagline_en: "Rear strong, gentle queens for resilient colonies", tagline_ar: "ربِّ ملكات قوية وهادئة لطوائف أكثر قدرة على التحمّل",
+      summary_en: "An advanced course for beekeepers who want to rear and select their own queens — the foundation of calm, productive and resilient colonies.",
+      summary_ar: "دورة متقدمة للنحّالين الراغبين في تربية ملكاتهم وانتقائها، وهي أساس الطوائف الهادئة والمنتجة والقادرة على التحمّل.",
+      body_en: "## About the course\nThe queen shapes the temperament, health and productivity of every colony. This course covers queen biology, rearing methods and how to select breeding stock suited to the UAE climate.\n\n## Who it is for\nBeekeepers who have completed the Certified Novice Beekeeping Course or have equivalent hands-on experience.\n\n## Details\nDuration, dates and fees are shared on request — send your details and we'll continue on WhatsApp.",
+      body_ar: "## عن الدورة\nتحدّد الملكة طباع الطائفة وصحتها وإنتاجيتها. تتناول الدورة بيولوجيا الملكة وطرق تربيتها وكيفية انتقاء سلالات تناسب مناخ الإمارات.\n\n## لمن هذه الدورة\nللنحّالين الذين أتمّوا الدورة المعتمدة لمبتدئي تربية النحل أو لديهم خبرة عملية مماثلة.\n\n## التفاصيل\nنشارك المدة والمواعيد والرسوم عند الطلب، أرسل بياناتك وسنكمل معك عبر واتساب.",
+      includes_en: "Queen biology and colony dynamics\nGrafting and queen-rearing methods\nSelecting breeding stock for temperament and resilience\nIntroducing and evaluating new queens\nRecord keeping for a breeding programme",
+      includes_ar: "بيولوجيا الملكة وديناميكية الطائفة\nالتطعيم وطرق تربية الملكات\nانتقاء سلالات التربية حسب الطباع والقدرة على التحمّل\nإدخال الملكات الجديدة وتقييمها\nتوثيق برنامج التربية",
+      audience_en: "Beekeepers with hands-on experience", audience_ar: "للنحّالين ذوي الخبرة العملية",
+      duration_en: "Details on request", duration_ar: "التفاصيل عند الطلب",
+    },
+    {
+      slug: "royal-jelly-production", category: "training", sort: 5, image: "/img/course-frame-bees.jpg", booking_mode: "enquire",
+      title_en: "Royal Jelly Production", title_ar: "إنتاج الغذاء الملكي",
+      tagline_en: "From colony preparation to careful harvesting", tagline_ar: "من تجهيز الطوائف إلى القطف بعناية",
+      summary_en: "A specialised course in producing royal jelly — preparing colonies, grafting, and harvesting and storing it to preserve its quality.",
+      summary_ar: "دورة متخصصة في إنتاج الغذاء الملكي: تجهيز الطوائف، والتطعيم، والقطف والتخزين بما يحافظ على جودته.",
+      body_en: "## About the course\nRoyal jelly is one of the hive's most precious products. This course explains how colonies produce it and how to harvest it hygienically and sustainably, without harming the bees.\n\n## Who it is for\nBeekeepers with hands-on experience who want to add a specialised product to their apiary.\n\n## Details\nDuration, dates and fees are shared on request — send your details and we'll continue on WhatsApp.",
+      body_ar: "## عن الدورة\nالغذاء الملكي من أثمن منتجات الخلية. تشرح الدورة كيف تنتجه الطوائف وكيف يُقطف بطريقة صحية ومستدامة دون الإضرار بالنحل.\n\n## لمن هذه الدورة\nللنحّالين ذوي الخبرة العملية الراغبين في إضافة منتج متخصص إلى منحلهم.\n\n## التفاصيل\nنشارك المدة والمواعيد والرسوم عند الطلب، أرسل بياناتك وسنكمل معك عبر واتساب.",
+      includes_en: "What royal jelly is and how bees produce it\nPreparing and managing production colonies\nGrafting techniques and timing\nHygienic harvesting, storage and quality\nPlanning a small-scale production",
+      includes_ar: "ما الغذاء الملكي وكيف ينتجه النحل\nتجهيز طوائف الإنتاج وإدارتها\nتقنيات التطعيم وتوقيته\nالقطف الصحي والتخزين والجودة\nالتخطيط لإنتاج على نطاق صغير",
+      audience_en: "Beekeepers with hands-on experience", audience_ar: "للنحّالين ذوي الخبرة العملية",
+      duration_en: "Details on request", duration_ar: "التفاصيل عند الطلب",
+    },
   ];
-  let i = 0;
-  for (const [slug, te, ta, se, sa, img] of P) {
-    await rawQ(
-      "INSERT INTO projects(slug,title_en,title_ar,summary_en,summary_ar,image,kind,sort,status_en,status_ar) VALUES($1,$2,$3,$4,$5,$6,'focus',$7,'Focus area','مجال تركيز')",
-      [slug, te, ta, se, sa, img, i++]
-    );
+  for (const c of courses) {
+    const ex = await rawQ("SELECT 1 FROM programs WHERE slug=$1", [c.slug]);
+    if (!ex.length) await insertProgram(c);
   }
 }
 
@@ -362,7 +463,7 @@ async function seedPosts() {
       "قد يبدو طرد النحل مخيفًا، لكنه في الغالب هادئ. إليك كيف تحافظ على سلامتك وتساعد النحل على إيجاد بيت جديد.",
       "## Why bees swarm\nSwarming is how a honey bee colony reproduces. The old queen leaves with part of the colony to look for a new home, while the rest stay behind with a new queen.\n\n## Stay calm and keep your distance\nA resting swarm is usually gentle because the bees have no home to defend. Keep children and pets away and give the cluster space.\n\n## Please do not spray\nInsecticides kill the colony and can contaminate your garden. Ethical relocation saves the bees and solves the problem.\n\n## Call for help\nTake a photo, note the location and message our team on WhatsApp. We will advise you on the safest next step.",
       "## لماذا يطرد النحل\nالتطريد هو طريقة تكاثر طائفة نحل العسل؛ إذ تغادر الملكة القديمة مع جزء من الطائفة بحثًا عن مسكن جديد، بينما يبقى الباقون مع ملكة جديدة.\n\n## حافظ على هدوئك وابتعد\nالطرد المستريح يكون عادة هادئًا لأنه لا يملك خلية يدافع عنها. أبعد الأطفال والحيوانات الأليفة واترك للعنقود مساحته.\n\n## من فضلك لا ترشّ\nالمبيدات تقتل الطائفة وقد تلوّث حديقتك. النقل الأخلاقي ينقذ النحل ويحل المشكلة.\n\n## اطلب المساعدة\nالتقط صورة، وحدّد الموقع، وراسل فريقنا عبر واتساب، وسنرشدك إلى الخطوة الأكثر أمانًا.",
-      "/img/comb-04.jpg",
+      "/img/hand-bees.jpg",
       "swarm,safety",
       "2026-12-01",
     ]
@@ -378,48 +479,64 @@ async function seedPosts() {
       "تدعم الملقِّحات بصمت كثيرًا من الفواكه والخضروات والبذور التي نعتمد عليها. وحمايتها حماية لغذائنا.",
       "## The invisible workforce\nWhen a bee moves from flower to flower, it carries pollen that allows many plants to produce fruit and seeds.\n\n## A fragile balance\nHabitat loss, pesticides and climate pressure affect pollinators worldwide. In arid regions, every healthy colony counts.\n\n## What you can do\nPlant flowering native species, avoid unnecessary pesticides and support local, responsible beekeeping. And bring your children to meet the bees — understanding starts early.",
       "## القوة العاملة الخفية\nعندما تنتقل النحلة من زهرة إلى أخرى، تحمل حبوب اللقاح التي تمكّن نباتات كثيرة من إنتاج الثمار والبذور.\n\n## توازن هش\nيؤثر فقدان الموائل والمبيدات وضغوط المناخ في الملقِّحات حول العالم، وفي المناطق الجافة لكل طائفة سليمة قيمتها.\n\n## ما الذي يمكنك فعله\nازرع نباتات محلية مزهرة، وتجنّب المبيدات غير الضرورية، وادعم تربية النحل المحلية المسؤولة. واصطحب أطفالك للتعرّف على النحل، فالفهم يبدأ مبكرًا.",
-      "/img/comb-03.jpg",
+      "/img/honey-frame-drip.jpg",
       "pollinators,food",
       "2026-11-20",
     ]
   );
 }
 
-async function seedMedia() {
+/** Photos shown in the gallery: [file in public/img, alt EN, alt AR, category]. */
+const GALLERY: Array<[string, string, string, string]> = [
+  ["course-group.jpg", "Novice beekeeping course participants in their bee suits", "المشاركون في دورة المبتدئين ببدلات النحّالين", "training"],
+  ["course-bee-biology.jpg", "Bee biology lesson during the novice course", "درس في بيولوجيا النحل خلال دورة المبتدئين", "training"],
+  ["course-smoker-lesson.jpg", "Learning to light and use the smoker", "تعلّم إشعال المدخّن واستخدامه", "training"],
+  ["course-frame-held.jpg", "Students holding a frame covered with bees", "متدرّبون يحملون إطارًا مغطّى بالنحل", "training"],
+  ["course-frame-lift.jpg", "Lifting a frame from the hive", "رفع إطار من الخلية", "training"],
+  ["course-frame-bees.jpg", "A frame full of honey bees", "إطار ممتلئ بنحل العسل", "apiaries"],
+  ["adult-workshop-group.jpg", "Adult workshop group in the apiary garden", "مجموعة ورشة الكبار في حديقة المنحل", "events"],
+  ["adult-workshop-frame.jpg", "Inspecting a frame during an adult workshop", "فحص إطار خلال ورشة للكبار", "events"],
+  ["group-mangroves.jpg", "A corporate group at the mangrove apiary", "مجموعة من شركة في منحل القرم", "events"],
+  ["group-lake.jpg", "Workshop participants in the apiary by the water", "المشاركون في ورشة داخل المنحل بجانب الماء", "events"],
+  ["honey-press-group.jpg", "Pressing honey and filling jars together", "عصر العسل وتعبئة البرطمانات معًا", "events"],
+  ["workshop-honey-house.jpg", "Visiting a honey extraction room", "زيارة غرفة استخلاص العسل", "events"],
+  ["kids-observation-hive.jpg", "Children discovering an observation hive", "أطفال يكتشفون خلية المراقبة", "school"],
+  ["kids-hive-window.jpg", "Children looking through the hive window", "أطفال ينظرون عبر نافذة الخلية", "school"],
+  ["kids-frame-dad.jpg", "A child and parent looking at a honeycomb frame", "طفل ووالده يتأملان إطار أقراص العسل", "school"],
+  ["kids-candles.jpg", "Making beeswax candles at a kids' workshop", "صناعة شموع شمع العسل في ورشة للأطفال", "school"],
+  ["honey-frame-drip.jpg", "Honey dripping from an uncapped frame", "العسل يقطر من إطار مفتوح", "honey"],
+  ["honey-jar.jpg", "Fresh honey pouring into a jar", "عسل طازج يُسكب في برطمان", "honey"],
+  ["honey-press.jpg", "Honey flowing from the press", "العسل يتدفّق من المعصرة", "honey"],
+  ["hives.jpg", "Hives under the shade of the apiary", "خلايا تحت ظلّة المنحل", "apiaries"],
+  ["frame-closeup.jpg", "Close-up of brood and honey cells on a frame", "لقطة قريبة لخلايا الحضنة والعسل على إطار", "apiaries"],
+  ["hand-bees.jpg", "Bees walking calmly over a hand", "نحل يمشي بهدوء على اليد", "apiaries"],
+  ["meriem-bee-beard.jpg", "Dr. Meriem Hammal wearing a bee beard", "د. مريم حمّال ولحية من النحل", "founder"],
+  ["meriem-bee-beard-hat.jpg", "Dr. Meriem Hammal smiling with bees", "د. مريم حمّال مبتسمة بين النحل", "founder"],
+  ["meriem-frame-smile.jpg", "Dr. Meriem Hammal holding a frame of bees", "د. مريم حمّال تحمل إطارًا من النحل", "founder"],
+  ["meriem-frame-inspect.jpg", "Dr. Meriem Hammal inspecting a frame", "د. مريم حمّال تفحص إطارًا", "founder"],
+  ["meriem-smoker.jpg", "Dr. Meriem Hammal with the smoker and a hive sensor", "د. مريم حمّال مع المدخّن ومستشعر الخلية", "founder"],
+  ["meriem-portrait.jpg", "Dr. Meriem Hammal smiling among her bees", "د. مريم حمّال مبتسمة بين نحلها", "founder"],
+  ["meriem-boat.jpg", "Dr. Meriem Hammal on a nature trip by boat", "د. مريم حمّال في رحلة طبيعية بالقارب", "community"],
+];
+
+async function addGalleryPhotos() {
   const fs = await import("node:fs");
   const path = await import("node:path");
-  const real: Array<[string, string, string, string]> = [
-    ["meriem-portrait.jpg", "Dr. Meriem Hammal smiling among her bees", "د. مريم حمّال مبتسمة بين نحلها", "founder"],
-    ["bees-hand-wide.jpg", "Honey bees walking calmly across a beekeeper's hand", "نحل العسل يمشي بهدوء على يد مربية النحل", "apiaries"],
-    ["bees-hand-frame.jpg", "Bees clustering on a hive frame held by hand", "نحل متجمّع على إطار خلية محمول باليد", "apiaries"],
-    ["meriem-boat.jpg", "Dr. Meriem Hammal on a nature trip by boat", "د. مريم حمّال في رحلة طبيعية بالقارب", "community"],
-  ];
   let sort = 0;
-  for (const [f, en, ar, cat] of real) {
+  for (const [f, en, ar, cat] of GALLERY) {
+    sort++;
+    const ex = await rawQ("SELECT 1 FROM media WHERE filename=$1", [f]);
+    if (ex.length) continue;
     const file = path.join(process.cwd(), "public", "img", f);
     if (!fs.existsSync(file)) continue;
     const data = fs.readFileSync(file);
     await rawQ(
       "INSERT INTO media(filename,mime,data,size,alt_en,alt_ar,category,in_gallery,sort) VALUES($1,'image/jpeg',$2,$3,$4,$5,$6,TRUE,$7)",
-      [f, data, data.length, en, ar, cat, sort++]
+      [f, data, data.length, en, ar, cat, sort]
     );
   }
-  const cats = ["apiaries", "training", "school", "events"];
-  for (let i = 1; i <= 6; i++) {
-    const file = path.join(process.cwd(), "public", "img", `comb-${String(i).padStart(2, "0")}.jpg`);
-    if (!fs.existsSync(file)) continue;
-    const data = fs.readFileSync(file);
-    await rawQ(
-      "INSERT INTO media(filename,mime,data,width,height,size,alt_en,alt_ar,category,in_gallery,sort) VALUES($1,'image/jpeg',$2,1600,1200,$3,$4,$5,$6,TRUE,$7)",
-      [
-        `placeholder-${i}.jpg`,
-        data,
-        data.length,
-        "Honeycomb close-up (placeholder — replace with a real photo)",
-        "لقطة قريبة لأقراص العسل (صورة مؤقتة)",
-        cats[(i - 1) % cats.length],
-        10 + i,
-      ]
-    );
-  }
+}
+
+async function seedMedia() {
+  await addGalleryPhotos();
 }

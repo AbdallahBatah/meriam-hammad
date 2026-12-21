@@ -6,7 +6,7 @@ import Flash from "@/components/admin/Flash";
 import ImageField from "@/components/admin/ImageField";
 import { saveContent } from "../actions";
 
-const PAGE_LINK: Record<string, string> = { home: "/", about: "/about", training: "/b-school", school: "/b-school", events: "/workshop", bschool: "/b-school", workshop: "/workshop", community: "/community", inquiry: "/contact", research: "/research", gallery: "/gallery", blog: "/blog", contact: "/contact", book: "/book", legal: "/privacy", global: "/", chat: "/", img: "/" };
+const PAGE_LINK: Record<string, string> = { home: "/", about: "/about", training: "/b-school", school: "/b-school", events: "/workshop", bschool: "/b-school", workshop: "/workshop", community: "/community", inquiry: "/contact", giftshop: "/gift-shop", programme: "/b-school#courses", research: "/research", gallery: "/gallery", blog: "/blog", contact: "/contact", book: "/book", legal: "/privacy", global: "/", chat: "/", img: "/" };
 
 export default async function Content({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   await requireUser("content");
