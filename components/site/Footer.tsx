@@ -1,3 +1,4 @@
+import WaButton from "./WaButton";
 import Link from "next/link";
 import { href, type Lang } from "@/lib/i18n";
 import type { T } from "@/lib/content";
@@ -49,7 +50,10 @@ export default function Footer({ lang, t, s, programs, dark = false }: { lang: L
               <li><a href={`mailto:${s.contact_email}`} style={{ display: "flex", gap: 10, alignItems: "center" }}><Mail width={16} /> {s.contact_email}</a></li>
               <li className="muted">{lang === "ar" ? s.address_ar : s.address_en}</li>
             </ul>
-            <Link href={h("/contact")} className="btn btn--honey btn--sm" style={{ marginTop: 24 }}>{t("global.nav.contact")}</Link>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 24 }}>
+              <Link href={h("/contact")} className="btn btn--honey btn--sm">{t("global.nav.contact")}</Link>
+              <WaButton source="footer" className="btn--sm" />
+            </div>
           </div>
         </div>
         <div className="ftr__word" aria-hidden>The <span>Swarm</span></div>

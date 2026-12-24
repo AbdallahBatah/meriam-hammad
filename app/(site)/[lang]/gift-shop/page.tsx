@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WaButton from "@/components/site/WaButton";
 import { getT } from "@/lib/content";
 import { buildMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -25,7 +26,7 @@ export default async function GiftShop({ params }: P) {
     <>
       <PageHero label={t("giftshop.hero.label")} title={t("giftshop.hero.title")} text={t("giftshop.hero.text")} image={t("img.giftshop.hero")}
         crumbs={[{ href: h("/"), label: t("global.nav.home") }, { href: h("/gift-shop"), label: t("global.nav.giftshop") }]}>
-        <div style={{ marginTop: 34 }}><a href="#enquire" className="btn btn--honey">{t("giftshop.inquiry.title")} <Arrow /></a></div>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}><a href="#enquire" className="btn btn--honey">{t("giftshop.inquiry.title")} <Arrow /></a><WaButton topic={t("global.nav.giftshop")} source="giftshop-hero" /></div>
       </PageHero>
 
       <section className="section" style={{ paddingTop: 0 }}>

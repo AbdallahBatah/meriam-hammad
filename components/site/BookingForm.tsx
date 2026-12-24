@@ -1,4 +1,5 @@
 "use client";
+import WaButton from "./WaButton";
 import { useMemo, useState } from "react";
 import { Arrow } from "../icons";
 import { track, rememberVisitor } from "@/lib/track";
@@ -133,7 +134,7 @@ export default function BookingForm({ lang, programs, initial, L, thanksBase }: 
       )}
       <label className="check"><input type="checkbox" required /> {L.consent}</label>
       {err && <div className="notice notice--err" role="alert">{err}</div>}
-      <div><button className="btn btn--honey" type="submit" disabled={busy}>{busy ? "…" : prog.mode === "book" ? L.submit : L.submitEnquiry} <Arrow /></button></div>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}><button className="btn btn--honey" type="submit" disabled={busy}>{busy ? "…" : prog.mode === "book" ? L.submit : L.submitEnquiry} <Arrow /></button><WaButton source="booking-form" topic={prog?.title} /></div>
     </form>
   );
 }

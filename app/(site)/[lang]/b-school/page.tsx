@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WaButton from "@/components/site/WaButton";
 import type { Metadata } from "next";
 import { getT } from "@/lib/content";
 import { buildMeta } from "@/lib/seo";
@@ -38,6 +39,7 @@ export default async function BSchool({ params }: P) {
         crumbs={[{ href: h("/"), label: t("global.nav.home") }, { href: h("/b-school"), label: t("global.nav.bschool") }]}>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
           <a href="#courses" className="btn btn--honey">{t("bschool.courses.label")} <Arrow /></a>
+          <WaButton topic={t("global.nav.bschool")} source="bschool-hero" />
           <a href="#schools" className="btn">{t("bschool.schools.label")}</a>
           <a href="#host" className="btn">{t("bschool.host.label")}</a>
         </div>
@@ -74,6 +76,7 @@ export default async function BSchool({ params }: P) {
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 30 }}>
               {school[0] && <Link href={h("/programs/" + school[0].slug)} className="btn btn--honey">{t("home.school.cta")} <Arrow /></Link>}
+              <WaButton topic={t("bschool.schools.label")} source="bschool-schools" />
               <Link href={h("/contact?topic=school")} className="btn">{t("contact.topic.schoolbooking")}</Link>
             </div>
           </div>
@@ -92,7 +95,10 @@ export default async function BSchool({ params }: P) {
             <h2 className="display d-l" style={{ margin: "18px 0 20px" }} data-reveal>{t("bschool.host.title")}</h2>
             <p className="lead" data-reveal>{t("bschool.host.text")}</p>
             <ul className="sublist">{[1, 2, 3].map((i) => <li key={i}>{t(`bschool.host.${i}`)}</li>)}</ul>
-            <Link href={h("/contact?topic=hosting")} className="btn btn--honey" style={{ marginTop: 30 }}>{t("bschool.host.cta")} <Arrow /></Link>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 30 }}>
+              <Link href={h("/contact?topic=hosting")} className="btn btn--honey">{t("bschool.host.cta")} <Arrow /></Link>
+              <WaButton topic={t("bschool.host.label")} source="bschool-host" />
+            </div>
           </div>
         </div>
       </section>

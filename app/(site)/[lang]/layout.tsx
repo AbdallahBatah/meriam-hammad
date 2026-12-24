@@ -17,6 +17,7 @@ import { getPrograms, nextSession } from "@/lib/data";
 import { jsonLd } from "@/lib/seo";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
+import { WaProvider } from "@/components/site/WaButton";
 import WhatsAppFab from "@/components/site/WhatsAppFab";
 import ChatWidget from "@/components/site/ChatWidget";
 import Motion from "@/components/fx/Motion";
@@ -99,6 +100,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <script dangerouslySetInnerHTML={{ __html: `(function(){var h=document.documentElement;setTimeout(function(){h.classList.add('is-ready');if(!window.__swarmFx)h.classList.add('fx-off');},${classic ? 3500 : 2500});})();` }} />
       </head>
       <body>
+        <WaProvider value={{ number: s.whatsapp, label: t("global.cta.whatsapp"), message: t("whatsapp.msg") }}>
         {classic ? (
           <>
             <Preloader />
@@ -136,6 +138,7 @@ export default async function SiteLayout({ children, params }: { children: React
           whatsapp={s.whatsapp}
           L={{ title: t("chat.title"), subtitle: t("chat.subtitle"), welcome: t("chat.welcome"), placeholder: t("chat.placeholder"), s1: t("chat.s1"), s2: t("chat.s2"), s3: t("chat.s3"), human: t("chat.human"), tip: t("chat.tip") }}
         />
+        </WaProvider>
       </body>
     </html>
   );

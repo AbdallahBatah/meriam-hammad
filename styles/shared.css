@@ -125,3 +125,17 @@ html[dir="rtl"] .benefits li { padding: 16px 30px 16px 0; }
 .benefits span { color: var(--cream-2); font-size: 15px; }
 .soon-list { margin-top: 30px; padding: 20px 22px; border: 1px dashed var(--line-2); border-radius: 18px; }
 .soon-list .sublist { margin-top: 12px; }
+
+/* hero honeycomb: larger video hex in the centre */
+@media (min-width: 901px) { .mosaic { max-width: 650px; } }
+.mosaic .mosaic__cell--video { width: 36%; top: 29.4%; inset-inline-start: 32%; z-index: 2; background: var(--ink-2); }
+.mosaic .mosaic__cell--video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* WhatsApp call-to-action next to every form button */
+.btn.btn--wa { background: #25d366; border-color: #25d366; color: #fff; }
+.btn.btn--wa:hover { background: #1ebe5b; border-color: #1ebe5b; color: #fff; }
+.btn.btn--wa svg { flex: none; }
+.btn.btn--wa.btn--ghost-wa { background: transparent; color: #128c4b; border-color: rgba(37, 211, 102, 0.55); }
+.btn.btn--wa.btn--ghost-wa:hover { background: rgba(37, 211, 102, 0.1); color: #0e7a40; }
+html[data-theme="classic"] .btn.btn--wa.btn--ghost-wa { color: #5fe39a; }
+.inq-foot .inq-note { flex-basis: 100%; margin: 0; }

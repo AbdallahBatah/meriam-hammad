@@ -1,4 +1,5 @@
 "use client";
+import WaButton from "./WaButton";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -135,6 +136,7 @@ export default function Header(p: HeaderProps) {
         <Link className="mmenu__top" href={p.links.community}>{L.community}</Link>
         <div className="mmenu__foot">
           <Link href={p.links.contact} className="btn btn--honey">{L.contact} <Arrow /></Link>
+          <WaButton source="mobile-menu" />
           <a href={switchHref} className="btn">{L.switch}</a>
         </div>
       </div>

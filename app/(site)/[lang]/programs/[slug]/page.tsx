@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WaButton from "@/components/site/WaButton";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getT } from "@/lib/content";
@@ -56,7 +57,7 @@ export default async function ProgramPage({ params }: P) {
             <p className="lead" data-reveal>{pick(p, "summary", lang)}</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
               <Link href={ctaHref} className="btn btn--honey">{ctaLabel} <Arrow /></Link>
-              <a href="#enquire" className="btn"><WhatsApp width={18} /> {t("global.cta.whatsapp")}</a>
+              <WaButton topic={pick(p, "title", lang)} source="program-hero" />
             </div>
           </div>
           <div className="phero__hex" data-reveal="scale"><img src={p.image || "/img/course-frame-held.jpg"} alt={pick(p, "title", lang)} /></div>
@@ -112,6 +113,7 @@ export default async function ProgramPage({ params }: P) {
             </dl>
             {pr.disc != null && <p className="pill" style={{ marginBottom: 18 }}>{pick(p, "discount_label", lang)}</p>}
             <Link href={ctaHref} className="btn btn--honey" style={{ width: "100%", justifyContent: "center" }}>{ctaLabel} <Arrow /></Link>
+            <WaButton topic={pick(p, "title", lang)} source="program-aside" style={{ width: "100%", justifyContent: "center", marginTop: 10 }} />
             <button type="button" className="link-arrow" style={{ marginTop: 18 }} data-open-chat>{t("global.mega.ask")}</button>
           </aside>
         </div>

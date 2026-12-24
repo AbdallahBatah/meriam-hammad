@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WaButton from "@/components/site/WaButton";
 import type { Metadata } from "next";
 import { getT } from "@/lib/content";
 import { buildMeta } from "@/lib/seo";
@@ -63,6 +64,7 @@ export default async function Research({ params }: P) {
           <p className="lead" data-reveal>{t("research.partner.text")}</p>
           <div className="ctaband__actions">
             <Link href={h("/contact?topic=research")} className="btn btn--honey">{t("global.cta.enquire")} <Arrow /></Link>
+            <WaButton topic={t("global.nav.research")} source="research" />
           </div>
         </div>
       </section>

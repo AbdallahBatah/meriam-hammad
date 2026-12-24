@@ -1,4 +1,5 @@
 "use client";
+import WaButton from "./WaButton";
 import { useEffect, useRef, useState } from "react";
 import { Arrow, WhatsApp } from "../icons";
 import { track, rememberVisitor, recallVisitor } from "@/lib/track";
@@ -115,6 +116,7 @@ export default function InquiryForm({ lang, L, options, initial, whatsapp, sourc
       {state === "err" && <div className="notice notice--err" role="alert">{err}</div>}
       <div className="inq-foot">
         <button className="btn btn--honey" type="submit" disabled={state === "busy"}><WhatsApp width={18} /> {state === "busy" ? "…" : L.submit} <Arrow /></button>
+        <WaButton source={`${source}-direct`} label={lang === "ar" ? "أو راسلنا مباشرة على واتساب" : "Or message us on WhatsApp"} className="btn--ghost-wa" />
         <p className="muted inq-note">{L.note}</p>
       </div>
     </form>

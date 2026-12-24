@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WaButton from "@/components/site/WaButton";
 import { getT } from "@/lib/content";
 import { buildMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -24,7 +25,7 @@ export default async function Community({ params }: P) {
     <>
       <PageHero label={t("community.hero.label")} title={t("community.hero.title")} text={t("community.hero.text")} image={t("img.community.hero")}
         crumbs={[{ href: h("/"), label: t("global.nav.home") }, { href: h("/community"), label: t("global.nav.community") }]}>
-        <div style={{ marginTop: 34 }}><a href="#enquire" className="btn btn--honey">{t("community.inquiry.title")} <Arrow /></a></div>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}><a href="#enquire" className="btn btn--honey">{t("community.inquiry.title")} <Arrow /></a><WaButton topic={t("global.nav.community")} source="community-hero" /></div>
       </PageHero>
 
       <section className="section" style={{ paddingTop: 0 }}>
@@ -42,7 +43,10 @@ export default async function Community({ params }: P) {
               <span className="eyebrow">{t("community.future.label")}</span>
               <ul className="sublist">{[1, 2, 3].map((i) => <li key={i}>{t(`community.future.${i}`)}</li>)}</ul>
             </div>
-            <a href="#enquire" className="btn btn--honey" style={{ marginTop: 30 }}>{t("community.inquiry.title")} <Arrow /></a>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 30 }}>
+              <a href="#enquire" className="btn btn--honey">{t("community.inquiry.title")} <Arrow /></a>
+              <WaButton topic={t("global.nav.community")} source="community-benefits" />
+            </div>
           </div>
         </div>
       </section>

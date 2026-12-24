@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WaButton from "@/components/site/WaButton";
 import { getT } from "@/lib/content";
 import { buildMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -32,6 +33,7 @@ export default async function Workshop({ params }: P) {
         crumbs={[{ href: h("/"), label: t("global.nav.home") }, { href: h("/workshop"), label: t("global.nav.workshop") }]}>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
           <a href="#individual" className="btn btn--honey">{t("workshop.ind.label")} <Arrow /></a>
+          <WaButton topic={t("global.nav.workshop")} source="workshop-hero" />
           <a href="#corporate" className="btn">{t("workshop.corp.label")}</a>
         </div>
       </PageHero>
