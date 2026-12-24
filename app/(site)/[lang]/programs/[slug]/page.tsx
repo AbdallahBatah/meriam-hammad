@@ -86,7 +86,7 @@ export default async function ProgramPage({ params }: P) {
                         <div>
                           <h4>{pick(x, "label", lang)}</h4>
                           <p>{pick(x, "schedule", lang) || fmtRange(x.start_date, x.end_date, lang)}</p>
-                          <span className={"seats" + (x.left <= 3 ? " low" : "")}>{x.status !== "open" || x.left <= 0 ? t("global.seats.full") : `${x.left} ${t("global.seats.left")}`}</span>
+                          {(x.status !== "open" || x.left <= 0) && <span className="seats low">{t("global.seats.full")}</span>}
                         </div>
                         <div className="price">
                           {u.disc != null && u.base != null && <s>{money(u.base, lang)}</s>}

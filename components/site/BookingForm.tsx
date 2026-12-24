@@ -81,7 +81,7 @@ export default function BookingForm({ lang, programs, initial, L, thanksBase }: 
               <label className="choice" key={s.id} style={!s.open || s.left <= 0 ? { opacity: 0.45, pointerEvents: "none" } : undefined}>
                 <input type="radio" name="session" checked={sid === s.id} onChange={() => setSid(s.id)} disabled={!s.open || s.left <= 0} />
                 <strong>{s.label}</strong>
-                <small>{s.range} · {s.left > 0 && s.open ? `${s.left} ${L.left}` : L.full}</small>
+                <small>{s.range}{s.left > 0 && s.open ? "" : ` · ${L.full}`}</small>
               </label>
             ))}
           </div>

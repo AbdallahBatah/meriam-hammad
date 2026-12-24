@@ -18,6 +18,8 @@ export default function Motion() {
 
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Background videos: stay still (poster frame) for visitors who prefer reduced motion.
+    if (reduce) document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]").forEach((v) => { v.pause(); v.removeAttribute("autoplay"); });
     document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((w) =>
       Array.from(w.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--d", `${Math.min(i, 8) * 0.07}s`))
     );

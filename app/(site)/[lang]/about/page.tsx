@@ -16,7 +16,7 @@ export default async function About({ params }: P) {
   const h = (p: string) => href(lang, p);
   return (
     <>
-      <PageHero label={t("about.hero.label")} title={t("about.hero.title")} text={t("about.hero.text")} image={t("img.about.hero")}
+      <PageHero label={t("about.hero.label")} title={t("about.hero.title")} text={t("about.hero.text")} image={t("video.about.poster")} video={t("video.about.hero")}
         crumbs={[{ href: h("/"), label: t("global.brand") }, { href: h("/about"), label: t("global.nav.about") }]} />
 
       <section className="section" style={{ paddingTop: 0 }}>
@@ -26,17 +26,6 @@ export default async function About({ params }: P) {
           <div className="vision" data-reveal>
             <span className="eyebrow">{t("about.vision.label")}</span>
             <p className="lead">{t("about.vision.text")}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="shead" data-bee-stop="right"><div><span className="eyebrow">{t("about.values.label")}</span></div></div>
-          <div className="values" data-stagger>
-            {[1, 2, 3, 4].map((i) => (
-              <div className="value" key={i}><b>0{i}</b><h3>{t(`about.v${i}.t`)}</h3><p>{t(`about.v${i}.d`)}</p></div>
-            ))}
           </div>
         </div>
       </section>

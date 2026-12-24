@@ -17,6 +17,7 @@ import { getPrograms, nextSession } from "@/lib/data";
 import { jsonLd } from "@/lib/seo";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
+import WhatsAppFab from "@/components/site/WhatsAppFab";
 import ChatWidget from "@/components/site/ChatWidget";
 import Motion from "@/components/fx/Motion";
 import MotionClassic from "@/components/fx/MotionClassic";
@@ -48,7 +49,7 @@ export default async function SiteLayout({ children, params }: { children: React
     home: t("global.nav.home"), about: t("global.nav.about"), bschool: t("global.nav.bschool"), workshop: t("global.nav.workshop"),
     rnd: t("global.nav.rnd"), giftshop: t("global.nav.giftshop"), community: t("global.nav.community"), contact: t("global.nav.contact"), switch: t("global.lang.switch"),
     programmesTitle: t("global.mega.programmes.title"), programmesIntro: t("global.mega.programmes.intro"), next: t("global.mega.next"),
-    ask: t("global.mega.ask"), askCta: t("global.mega.askcta"), overview: lang === "ar" ? "نظرة على مدرسة النحل" : "B School overview",
+    ask: t("global.mega.ask"), askCta: t("global.mega.askcta"), overview: lang === "ar" ? "نظرة على مدرسة النحل" : "BeeSchool overview",
   };
 
   const org = {
@@ -56,7 +57,7 @@ export default async function SiteLayout({ children, params }: { children: React
     "@graph": [
       {
         "@type": ["Organization", "EducationalOrganization"], "@id": base + "/#org", name: "The Swarm by Meriem",
-        alternateName: ["The Swarm", "ذا سوارم من مريم", "The Bees School UAE", "B School"], url: base, logo: base + "/brand/stacked-green.svg",
+        alternateName: ["The Swarm", "ذا سوارم من مريم", "The Bees School UAE", "BeeSchool", "The Swarm BeeSchool"], url: base, logo: base + "/brand/stacked-green.svg",
         description: lang === "ar" ? s.org_description_ar : s.org_description_en, email: s.contact_email, telephone: s.contact_phone,
         areaServed: { "@type": "Country", name: "United Arab Emirates" },
         founder: { "@id": base + "/#meriem" },
@@ -112,9 +113,9 @@ export default async function SiteLayout({ children, params }: { children: React
           lang={lang}
           L={L}
           programs={[
-            ...programs.filter((p) => BSCHOOL.includes(p.category)).map((p) => ({ href: h("/programs/" + p.slug), title: pick(p, "title", lang), tagline: pick(p, "tagline", lang), category: p.category })),
-            { href: h("/b-school") + "#host", title: t("global.nav.hosting"), tagline: t("bschool.host.1").split(":")[0], category: "community" },
-            { href: h("/b-school") + "#schools", title: t("bschool.schools.label"), tagline: t("home.pillar.school.d"), category: "school" },
+            ...programs.filter((p) => BSCHOOL.includes(p.category)).map((p) => ({ href: h("/programs/" + p.slug), title: pick(p, "title", lang), tagline: pick(p, "tagline", lang), category: p.category, group: t("global.nav.courses") })),
+            { href: h("/b-school") + "#schools", title: t("bschool.schools.label"), tagline: t("home.pillar.school.d"), category: "school", group: t("bschool.schools.label") },
+            { href: h("/b-school") + "#host", title: t("global.nav.hosting"), tagline: t("bschool.host.1").split(":")[0], category: "community", group: t("bschool.schools.label") },
           ]}
           next={next ? {
             href: h("/programs/" + next.slug), title: lang === "ar" ? next.title_ar : next.title_en,
@@ -129,6 +130,7 @@ export default async function SiteLayout({ children, params }: { children: React
           {children}
         </main>
         <Footer dark={classic} lang={lang} t={t} s={s} programs={programs.map((p) => ({ slug: p.slug, title: pick(p, "title", lang) }))} />
+        <WhatsAppFab number={s.whatsapp} label={t("whatsapp.fab")} message={t("whatsapp.msg")} />
         <ChatWidget
           lang={lang}
           whatsapp={s.whatsapp}

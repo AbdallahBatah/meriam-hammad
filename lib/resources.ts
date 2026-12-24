@@ -22,7 +22,7 @@ export type Resource = {
 };
 
 export const CATEGORIES: [string, string][] = [
-  ["training", "B School — course / training"], ["tasting", "B School — honey tasting"], ["school", "B School — school visit"], ["workshop", "Workshop"], ["event", "Workshop — private event / birthday"],
+  ["training", "BeeSchool — training course"], ["tasting", "BeeSchool — honey tasting & sensory course"], ["school", "BeeSchool — school education"], ["workshop", "Workshop"], ["event", "Workshop — private event / birthday"],
 ];
 
 export const RESOURCES: Record<string, Resource> = {

@@ -38,8 +38,8 @@ export default async function BSchool({ params }: P) {
         crumbs={[{ href: h("/"), label: t("global.nav.home") }, { href: h("/b-school"), label: t("global.nav.bschool") }]}>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
           <a href="#courses" className="btn btn--honey">{t("bschool.courses.label")} <Arrow /></a>
-          <a href="#host" className="btn">{t("bschool.host.label")}</a>
           <a href="#schools" className="btn">{t("bschool.schools.label")}</a>
+          <a href="#host" className="btn">{t("bschool.host.label")}</a>
         </div>
       </PageHero>
 
@@ -60,22 +60,8 @@ export default async function BSchool({ params }: P) {
         </div>
       </section>
 
-      {/* Host beehives */}
-      <section className="section band" id="host">
-        <div className="container media-split">
-          <div className="media-split__img" data-reveal><img src={t("img.bschool.host")} alt={t("bschool.host.label")} loading="lazy" /></div>
-          <div data-bee-stop="left">
-            <span className="eyebrow">{t("bschool.host.label")}</span>
-            <h2 className="display d-l" style={{ margin: "18px 0 20px" }} data-reveal>{t("bschool.host.title")}</h2>
-            <p className="lead" data-reveal>{t("bschool.host.text")}</p>
-            <ul className="sublist">{[1, 2, 3].map((i) => <li key={i}>{t(`bschool.host.${i}`)}</li>)}</ul>
-            <Link href={h("/contact?topic=hosting")} className="btn btn--honey" style={{ marginTop: 30 }}>{t("bschool.host.cta")} <Arrow /></Link>
-          </div>
-        </div>
-      </section>
-
       {/* School education */}
-      <section className="section" id="schools">
+      <section className="section band" id="schools">
         <div className="container split">
           <div data-bee-stop="right">
             <span className="eyebrow">{t("bschool.schools.label")}</span>
@@ -93,6 +79,20 @@ export default async function BSchool({ params }: P) {
           </div>
           <div className="album" data-album={theme === "classic" ? "" : undefined}>
             {[1, 2, 3, 4].map((i) => <div className="album__card" key={i}><img src={t(`img.home.school.${i}`)} alt="" loading="lazy" /></div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Host beehives */}
+      <section className="section" id="host">
+        <div className="container media-split">
+          <div className="media-split__img" data-reveal><img src={t("img.bschool.host")} alt={t("bschool.host.label")} loading="lazy" /></div>
+          <div data-bee-stop="left">
+            <span className="eyebrow">{t("bschool.host.label")}</span>
+            <h2 className="display d-l" style={{ margin: "18px 0 20px" }} data-reveal>{t("bschool.host.title")}</h2>
+            <p className="lead" data-reveal>{t("bschool.host.text")}</p>
+            <ul className="sublist">{[1, 2, 3].map((i) => <li key={i}>{t(`bschool.host.${i}`)}</li>)}</ul>
+            <Link href={h("/contact?topic=hosting")} className="btn btn--honey" style={{ marginTop: 30 }}>{t("bschool.host.cta")} <Arrow /></Link>
           </div>
         </div>
       </section>

@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-export default function PageHero({ label, title, text, image, crumbs, children }: {
-  label: string; title: string; text?: string; image?: string; crumbs?: { href: string; label: string }[]; children?: React.ReactNode;
+/** Inner-page header. `video` (muted loop) takes the image's place when given; the image is then its poster. */
+export default function PageHero({ label, title, text, image, video, crumbs, children }: {
+  label: string; title: string; text?: string; image?: string; video?: string; crumbs?: { href: string; label: string }[]; children?: React.ReactNode;
 }) {
   return (
     <section className="phero">
@@ -17,9 +18,11 @@ export default function PageHero({ label, title, text, image, crumbs, children }
           {text && <p className="lead" data-reveal style={{ ["--d" as string]: ".1s" }}>{text}</p>}
           {children}
         </div>
-        {image && (
+        {video ? (
+          <div className="phero__hex phero__hex--video" data-reveal="scale"><video src={video} poster={image} autoPlay muted loop playsInline preload="metadata" data-autoplay /></div>
+        ) : image ? (
           <div className="phero__hex" data-reveal="scale"><img src={image} alt="" data-parallax="10" /></div>
-        )}
+        ) : null}
       </div>
     </section>
   );

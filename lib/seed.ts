@@ -41,12 +41,12 @@ const SETTINGS: Record<string, string> = {
   org_description_en:
     "The Swarm by Meriem is a UAE beekeeping, research and philanthropic company founded by Dr. Meriem Hammal, veterinarian and professional beekeeper. It runs certified beekeeping training, ethical swarm relocation training, The Bees School UAE, workshops, private events and pollinator research.",
   org_description_ar:
-    "ذا سوارم من مريم شركة إماراتية لتربية النحل والبحث العلمي والعمل الخيري، أسستها د. مريم حمّال، الطبيبة البيطرية ومربية النحل المحترفة. تقدم تدريبًا معتمدًا في تربية النحل، وتدريبًا على نقل الطرود بأخلاقيات، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة وأبحاثًا في علوم الملقِّحات.",
+    "ذا سوارم من مريم شركة إماراتية لتربية النحل والبحث العلمي والعمل الخيري، أسستها د. مريم همّال، الطبيبة البيطرية ومربية النحل المحترفة. تقدم تدريبًا معتمدًا في تربية النحل، وتدريبًا على نقل الطرود بأخلاقيات، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة وأبحاثًا في علوم الملقِّحات.",
 };
 
 const SEO: Array<[string, string, string, string, string, string, number]> = [
-  ["/", "Home", "The Swarm by Meriem | Beekeeping Training & Bee School UAE", "ذا سوارم من مريم | تدريب تربية النحل ومدرسة النحل في الإمارات", "Certified beekeeping training, The Bees School UAE, workshops, private events and ethical swarm relocation, led by Dr. Meriem Hammal.", "تدريب معتمد في تربية النحل، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة ونقل الطرود بأخلاقيات، بقيادة د. مريم حمّال.", 1],
-  ["/about", "About", "About Dr. Meriem Hammal & The Swarm | UAE Beekeeping", "عن ذا سوارم ود. مريم حمّال | ذا سوارم من مريم", "Meet Dr. Meriem Hammal, the “Bee Fairy Lady” — veterinarian and professional beekeeper — and the mission behind The Swarm.", "تعرّف على د. مريم حمّال «جنيّة النحل»، الطبيبة البيطرية ومربية النحل المحترفة، وعلى رسالة ذا سوارم.", 0.8],
+  ["/", "Home", "The Swarm by Meriem | Beekeeping Training & Bee School UAE", "ذا سوارم من مريم | تدريب تربية النحل ومدرسة النحل في الإمارات", "Certified beekeeping training, The Bees School UAE, workshops, private events and ethical swarm relocation, led by Dr. Meriem Hammal.", "تدريب معتمد في تربية النحل، ومدرسة النحل الإمارات، وورش عمل وفعاليات خاصة ونقل الطرود بأخلاقيات، بقيادة د. مريم همّال.", 1],
+  ["/about", "About", "About Dr. Meriem Hammal & The Swarm | UAE Beekeeping", "عن ذا سوارم ود. مريم همّال | ذا سوارم من مريم", "Meet Dr. Meriem Hammal, the “Bee Fairy Lady” — veterinarian and professional beekeeper — and the mission behind The Swarm.", "تعرّف على د. مريم همّال «جنيّة النحل»، الطبيبة البيطرية ومربية النحل المحترفة، وعلى رسالة ذا سوارم.", 0.8],
   ["/b-school", "BeeSchool", "The Swarm BeeSchool | School of Beekeeping & Pollinator Science UAE", "مدرسة النحل من ذا سوارم | مدرسة تربية النحل وعلوم الملقِّحات في الإمارات", "Professional beekeeping courses, host beehives and school education in the UAE — certified novice course, swarm relocation, queen breeding, royal jelly and honey sensory evaluation.", "دورات مهنية في تربية النحل، واستضافة الخلايا، والتعليم المدرسي في الإمارات: دورة المبتدئين المعتمدة، ونقل الطرود، وتربية الملكات، والغذاء الملكي، والتقييم الحسي للعسل.", 0.9],
   ["/workshop", "Workshops", "Bee Workshops & Experiences in the UAE | The Swarm by Meriem", "ورش وتجارب النحل في الإمارات | ذا سوارم من مريم", "Meet the Bees, honey extraction, honey tasting, beeswax candle making, kids' workshops and corporate events across the UAE.", "لقاء النحل، واستخلاص العسل، وتذوّق العسل، وصناعة شموع شمع العسل، وورش الأطفال، وفعاليات الشركات في الإمارات.", 0.8],
   ["/community", "Community & Membership", "Community & Membership | The Swarm by Meriem", "المجتمع والعضوية | ذا سوارم من مريم", "Join a community of bee lovers: field trips to commercial apiaries, guided hive inspections and seasonal honey boxes.", "انضم إلى مجتمع محبي النحل: رحلات ميدانية إلى مناحل تجارية، وفحوصات خلايا موجَّهة، وصناديق عسل موسمية.", 0.7],
@@ -173,6 +173,21 @@ async function migrate() {
       );
     }
     await rawQ("INSERT INTO settings(key,value) VALUES('migration','3') ON CONFLICT(key) DO UPDATE SET value='3'");
+  }
+  if (v < 4) {
+    // Dec 24 2026: correct Arabic spelling of Meriem's family name (همّال).
+    const cols: Record<string, string[]> = {
+      programs: ["summary_ar", "body_ar", "tagline_ar", "title_ar"],
+      projects: ["summary_ar", "body_ar", "title_ar"],
+      settings: ["value"],
+      seo: ["desc_ar", "title_ar"],
+      content: ["ar"],
+      posts: ["body_ar", "excerpt_ar", "title_ar"],
+      media: ["alt_ar"],
+    };
+    for (const [table, cs] of Object.entries(cols))
+      for (const c of cs) await rawQ(`UPDATE ${table} SET ${c}=replace(${c},$1,$2) WHERE ${c} LIKE '%' || $1 || '%'`, ["حمّال", "همّال"]);
+    await rawQ("INSERT INTO settings(key,value) VALUES('migration','4') ON CONFLICT(key) DO UPDATE SET value='4'");
   }
 }
 
@@ -510,13 +525,13 @@ const GALLERY: Array<[string, string, string, string]> = [
   ["hives.jpg", "Hives under the shade of the apiary", "خلايا تحت ظلّة المنحل", "apiaries"],
   ["frame-closeup.jpg", "Close-up of brood and honey cells on a frame", "لقطة قريبة لخلايا الحضنة والعسل على إطار", "apiaries"],
   ["hand-bees.jpg", "Bees walking calmly over a hand", "نحل يمشي بهدوء على اليد", "apiaries"],
-  ["meriem-bee-beard.jpg", "Dr. Meriem Hammal wearing a bee beard", "د. مريم حمّال ولحية من النحل", "founder"],
-  ["meriem-bee-beard-hat.jpg", "Dr. Meriem Hammal smiling with bees", "د. مريم حمّال مبتسمة بين النحل", "founder"],
-  ["meriem-frame-smile.jpg", "Dr. Meriem Hammal holding a frame of bees", "د. مريم حمّال تحمل إطارًا من النحل", "founder"],
-  ["meriem-frame-inspect.jpg", "Dr. Meriem Hammal inspecting a frame", "د. مريم حمّال تفحص إطارًا", "founder"],
-  ["meriem-smoker.jpg", "Dr. Meriem Hammal with the smoker and a hive sensor", "د. مريم حمّال مع المدخّن ومستشعر الخلية", "founder"],
-  ["meriem-portrait.jpg", "Dr. Meriem Hammal smiling among her bees", "د. مريم حمّال مبتسمة بين نحلها", "founder"],
-  ["meriem-boat.jpg", "Dr. Meriem Hammal on a nature trip by boat", "د. مريم حمّال في رحلة طبيعية بالقارب", "community"],
+  ["meriem-bee-beard.jpg", "Dr. Meriem Hammal wearing a bee beard", "د. مريم همّال ولحية من النحل", "founder"],
+  ["meriem-bee-beard-hat.jpg", "Dr. Meriem Hammal smiling with bees", "د. مريم همّال مبتسمة بين النحل", "founder"],
+  ["meriem-frame-smile.jpg", "Dr. Meriem Hammal holding a frame of bees", "د. مريم همّال تحمل إطارًا من النحل", "founder"],
+  ["meriem-frame-inspect.jpg", "Dr. Meriem Hammal inspecting a frame", "د. مريم همّال تفحص إطارًا", "founder"],
+  ["meriem-smoker.jpg", "Dr. Meriem Hammal with the smoker and a hive sensor", "د. مريم همّال مع المدخّن ومستشعر الخلية", "founder"],
+  ["meriem-portrait.jpg", "Dr. Meriem Hammal smiling among her bees", "د. مريم همّال مبتسمة بين نحلها", "founder"],
+  ["meriem-boat.jpg", "Dr. Meriem Hammal on a nature trip by boat", "د. مريم همّال في رحلة طبيعية بالقارب", "community"],
 ];
 
 async function addGalleryPhotos() {

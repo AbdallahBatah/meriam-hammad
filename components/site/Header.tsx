@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Arrow, Chevron, GLYPHS, Calendar } from "../icons";
 import { basePath, href as hrefFor } from "@/lib/i18n";
 
-type ProgLink = { href: string; title: string; tagline: string; category: string };
+type ProgLink = { href: string; title: string; tagline: string; category: string; group?: string };
 export type HeaderProps = {
   lang: "en" | "ar";
   L: Record<string, string>;
@@ -91,11 +91,14 @@ export default function Header(p: HeaderProps) {
               <Link href={p.links.bschool} className="link-arrow" style={{ marginTop: 14 }}>{L.overview} <Arrow /></Link>
             </div>
             <div className="mega__links">
-              {p.programs.map((pr) => (
-                <Link key={pr.href} href={pr.href} className="mega__link">
+              {p.programs.map((pr, k) => (
+                <div key={pr.href} style={{ display: "contents" }}>
+                {pr.group && pr.group !== p.programs[k - 1]?.group && <span className="mega__group">{pr.group}</span>}
+                <Link href={pr.href} className="mega__link">
                   <i className="mega__glyph">{(GLYPHS[pr.category] || GLYPHS.training)({})}</i>
                   <div><strong>{pr.title}</strong><span>{pr.tagline}</span></div>
                 </Link>
+                </div>
               ))}
             </div>
             {p.next ? (

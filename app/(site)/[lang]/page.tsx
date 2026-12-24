@@ -9,6 +9,7 @@ import CubeGallery from "@/components/fx/CubeGallery";
 import Countdown from "@/components/site/Countdown";
 import { getTheme } from "@/lib/theme";
 import PathList from "@/components/site/PathList";
+import PromoBanner from "@/components/site/PromoBanner";
 import InquiryForm from "@/components/site/InquiryForm";
 import { inquiryLabels, programOptions } from "@/lib/inquiry";
 import { getSettings } from "@/lib/settings";
@@ -63,22 +64,35 @@ export default async function Home({ params }: P) {
               </Link>
             )}
           </div>
-          <div className="mosaic" aria-hidden>
-            {/* honeycomb flower: logo in the centre, six photos around it */}
-            {([
-              [19, 5.8, "img.home.hero.1", -30, ".15s"], [51, 5.8, "img.home.hero.2", -60, ".25s"],
-              [3, 33, "img.home.hero.5", -15, ".35s"], [67, 33, "img.home.hero.3", -45, ".45s"],
-              [19, 60.2, "img.founder", -25, ".55s"], [51, 60.2, "img.home.hero.4", -70, ".65s"],
-            ] as const).map(([l, tp, k, d, dl]) => (
-              <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }} data-drift={fx ? d : undefined}>
-                <img src={t(k)} alt="" style={{ objectPosition: "50% 30%" }} />
+          {fx ? (
+            <div className="mosaic" aria-hidden>
+              {/* honeycomb flower: logo in the centre, six photos around it */}
+              {([
+                [19, 5.8, "img.home.hero.1", -30, ".15s"], [51, 5.8, "img.home.hero.2", -60, ".25s"],
+                [3, 33, "img.home.hero.5", -15, ".35s"], [67, 33, "img.home.hero.3", -45, ".45s"],
+                [19, 60.2, "img.founder", -25, ".55s"], [51, 60.2, "img.home.hero.4", -70, ".65s"],
+              ] as const).map(([l, tp, k, d, dl]) => (
+                <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }} data-drift={fx ? d : undefined}>
+                  <img src={t(k)} alt="" style={{ objectPosition: "50% 30%" }} />
+                </div>
+              ))}
+              <div className="mosaic__cell mosaic__cell--logo" style={{ top: "33%", insetInlineStart: "35%", transitionDelay: ".05s" }} data-drift={fx ? "-40" : undefined}><img src="/brand/mark-cream.svg" alt="" /></div>
+            </div>
+          ) : (
+            <div className="hero-media">
+              <div className="hero-media__main">
+                <video src={t("video.home.hero")} poster={t("video.home.poster")} autoPlay muted loop playsInline preload="metadata" aria-label={t("home.founder.name")} data-autoplay />
               </div>
-            ))}
-            <div className="mosaic__cell mosaic__cell--logo" style={{ top: "33%", insetInlineStart: "35%", transitionDelay: ".05s" }} data-drift={fx ? "-40" : undefined}><img src="/brand/mark-cream.svg" alt="" /></div>
-          </div>
+              <figure className="hero-media__pic hero-media__pic--a"><img src={t("img.home.hero.1")} alt="" /></figure>
+              <figure className="hero-media__pic hero-media__pic--b"><img src={t("img.home.hero.5")} alt="" /></figure>
+            </div>
+          )}
         </div>
         {fx && <div className="scroll-cue"><i />{t("global.scroll")}</div>}
       </section>
+
+      {/* ───────── ROTATING PROMO BANNER */}
+      <PromoBanner label={t("promo.label")} cta={t("promo.cta")} slides={[1, 2, 3].map((i) => ({ text: t(`promo.${i}.t`), href: h(t(`promo.${i}.link`) || "/"), image: t(`img.promo.${i}`) }))} />
 
       {/* ───────── MARQUEE */}
       <div className="marquee" aria-hidden>
@@ -161,7 +175,7 @@ export default async function Home({ params }: P) {
                       <div>
                         <h4>{pick(s, "label", lang)}</h4>
                         <p>{fmtRange(s.start_date, s.end_date, lang)}</p>
-                        <span className={"seats" + (s.left <= 3 ? " low" : "")}>{s.left > 0 ? `${s.left} ${t("global.seats.left")}` : t("global.seats.full")}</span>
+                        {s.left <= 0 && <span className="seats low">{t("global.seats.full")}</span>}
                       </div>
                       <div className="price">
                         {pr.disc != null && pr.base != null && <s>{money(pr.base, lang)}</s>}

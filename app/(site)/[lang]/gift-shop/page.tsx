@@ -39,7 +39,7 @@ export default async function GiftShop({ params }: P) {
               </a>
             ))}
           </div>
-          <p className="muted" style={{ marginTop: 26 }} data-reveal>{t("giftshop.more")}</p>
+          {t("giftshop.more") && <p className="muted" style={{ marginTop: 26 }} data-reveal>{t("giftshop.more")}</p>}
         </div>
       </section>
 
