@@ -69,9 +69,9 @@ export default async function Home({ params }: P) {
           <div className="mosaic" aria-hidden>
             {/* honeycomb flower: video in the centre, six photos around it */}
             {([
-              [19, 5.8, "img.home.hero.1", -30, ".15s"], [51, 5.8, "img.home.hero.2", -60, ".25s"],
-              [3, 33, "img.home.hero.5", -15, ".35s"], [67, 33, "img.home.hero.3", -45, ".45s"],
-              [19, 60.2, "img.founder", -25, ".55s"], [51, 60.2, "img.home.hero.4", -70, ".65s"],
+              [20, 6.9, "img.home.hero.1", -30, ".15s"], [52, 6.9, "img.home.hero.2", -60, ".25s"],
+              [4, 34.15, "img.home.hero.5", -15, ".35s"], [68, 34.15, "img.home.hero.3", -45, ".45s"],
+              [20, 61.4, "img.founder", -25, ".55s"], [52, 61.4, "img.home.hero.4", -70, ".65s"],
             ] as const).map(([l, tp, k, d, dl]) => (
               <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }} data-drift={fx ? d : undefined}>
                 <img src={t(k)} alt="" style={{ objectPosition: "50% 30%" }} />
@@ -88,12 +88,6 @@ export default async function Home({ params }: P) {
       {/* ───────── ROTATING PROMO BANNER */}
       <PromoBanner label={t("promo.label")} cta={t("promo.cta")} slides={[1, 2, 3].map((i) => ({ text: t(`promo.${i}.t`), href: h(t(`promo.${i}.link`) || "/"), image: t(`img.promo.${i}`) }))} />
 
-      {/* ───────── MARQUEE */}
-      <div className="marquee" aria-hidden>
-        <div className="marquee__track">
-          {(fx ? [0, 1] : [0]).map((k) => t("home.marquee").split("|").map((w, i) => <span className="marquee__item" key={k + "-" + i}>{w}</span>))}
-        </div>
-      </div>
 
       {/* ───────── MANIFESTO */}
       <section className="section">

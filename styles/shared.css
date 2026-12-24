@@ -79,28 +79,41 @@ html[lang="ar"] .pcard2 h3 { font-weight: 500; font-size: 23px; }
 .vision { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--line); max-width: 860px; display: grid; gap: 12px; }
 .media-split .pstrip { grid-template-columns: 1fr 1fr; }
 
-/* Rotating promotional banner (home) */
-.promo { border-block: 1px solid var(--line); background: var(--ink-2); }
-.promo__in { display: flex; align-items: center; gap: 22px; min-height: 84px; padding-block: 12px; }
-.promo__label { flex: none; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); background: var(--honey); padding: 7px 13px; border-radius: 999px; }
+/* Rotating promotional banner (home): wide photo + message */
+.promo { padding-block: 64px; border-block: 1px solid var(--line); background: var(--ink-2); overflow: hidden; }
+.promo__stage { position: relative; display: grid; }
+.promo__slide { grid-area: 1 / 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease), visibility 0.9s; }
+.promo__slide.is-on { opacity: 1; visibility: visible; }
+.promo__media { display: block; aspect-ratio: 16 / 9; border-radius: 26px; overflow: hidden; background: var(--ink-3); box-shadow: 0 40px 80px -50px rgba(30, 35, 20, 0.6); }
+.promo__media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.1); transition: transform 7s ease-out; }
+.promo__slide.is-on .promo__media img { transform: scale(1); }
+.promo__body { padding-bottom: 46px; }
+.promo__body > * { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.promo__slide.is-on .promo__body > * { opacity: 1; transform: none; }
+.promo__slide.is-on .promo__text { transition-delay: 0.15s; }
+.promo__slide.is-on .promo__cta { transition-delay: 0.3s; }
+.promo__label { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); background: var(--honey); padding: 7px 14px; border-radius: 999px; }
 html[lang="ar"] .promo__label { letter-spacing: 0; font-size: 13px; }
-.promo__stage { position: relative; flex: 1; min-height: 56px; }
-.promo__slide { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; color: var(--cream); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), visibility 0.7s; }
-.promo__slide.is-on { opacity: 1; visibility: visible; transform: none; }
-.promo__slide img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
-.promo__text { font-size: 17px; font-weight: 500; line-height: 1.35; flex: 1; }
-.promo__cta { display: inline-flex; gap: 8px; align-items: center; color: var(--honey); font-weight: 600; font-size: 14px; white-space: nowrap; }
-.promo__cta svg { width: 16px; }
-.promo__dots { display: flex; gap: 6px; flex: none; }
-.promo__dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--line-2); cursor: pointer; }
-.promo__dots button.is-on { background: var(--honey); width: 22px; border-radius: 6px; transition: width 0.4s var(--ease); }
-@media (max-width: 760px) {
-  .promo__in { flex-wrap: wrap; gap: 12px; min-height: 0; padding-block: 16px; }
-  .promo__stage { flex-basis: 100%; min-height: 74px; }
-  .promo__slide img { width: 48px; height: 48px; }
-  .promo__text { font-size: 15px; }
-  .promo__cta { display: none; }
-  .promo__dots { order: -1; margin-inline-start: auto; }
+.promo__text { font-family: var(--f-display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.18; color: var(--cream); margin: 22px 0 28px; }
+html[lang="ar"] .promo__text { line-height: 1.5; font-size: clamp(22px, 2.2vw, 32px); }
+.promo__dots { position: absolute; bottom: 0; inset-inline-start: calc((100% - 56px) * 1.35 / 2.35 + 56px); display: flex; gap: 8px; }
+.promo__dots button { position: relative; width: 34px; height: 4px; border: 0; padding: 0; border-radius: 4px; background: var(--line-2); cursor: pointer; overflow: hidden; }
+.promo__dots button i { position: absolute; inset: 0; background: var(--honey); transform: scaleX(0); transform-origin: left; }
+html[dir="rtl"] .promo__dots button i { transform-origin: right; }
+.promo__dots button.is-on i { animation: promoBar 6s linear forwards; }
+.promo.is-paused .promo__dots button.is-on i { animation-play-state: paused; }
+@keyframes promoBar { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .promo__media img, .promo__body > * { transition: none; transform: none; }
+  .promo__dots button.is-on i { animation: none; transform: scaleX(1); }
+}
+@media (max-width: 900px) {
+  .promo { padding-block: 40px; }
+  .promo__slide { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+  .promo__media { border-radius: 20px; }
+  .promo__body { padding-bottom: 34px; }
+  .promo__text { margin: 16px 0 20px; }
+  .promo__dots { inset-inline-start: 0; }
 }
 
 /* Floating WhatsApp button (every page) */
@@ -126,9 +139,10 @@ html[dir="rtl"] .benefits li { padding: 16px 30px 16px 0; }
 .soon-list { margin-top: 30px; padding: 20px 22px; border: 1px dashed var(--line-2); border-radius: 18px; }
 .soon-list .sublist { margin-top: 12px; }
 
-/* hero honeycomb: larger video hex in the centre */
+/* hero honeycomb: seven equal cells, video in the centre, wider gaps */
 @media (min-width: 901px) { .mosaic { max-width: 650px; } }
-.mosaic .mosaic__cell--video { width: 36%; top: 29.4%; inset-inline-start: 32%; z-index: 2; background: var(--ink-2); }
+.mosaic .mosaic__cell { width: 28%; }
+.mosaic .mosaic__cell--video { top: 34.15%; inset-inline-start: 36%; background: var(--ink-2); }
 .mosaic .mosaic__cell--video video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* WhatsApp call-to-action next to every form button */
