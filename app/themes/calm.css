@@ -865,7 +865,7 @@ html:not([data-theme="classic"]) .hero-media { max-width: 560px; margin-inline: 
 @media (max-width: 760px) {
 html:not([data-theme="classic"]) .section { padding-block: 64px; }
 html:not([data-theme="classic"]) .phero { padding-top: calc(var(--header-h) + 28px); padding-bottom: 36px; }
-html:not([data-theme="classic"]) .phero__hex { max-width: 100%; aspect-ratio: 4 / 3.4; margin-top: 8px; }
+html:not([data-theme="classic"]) .phero__hex { max-width: 100%; aspect-ratio: 4 / 3; margin-top: 8px; }
 html:not([data-theme="classic"]) .phero__hex--video { aspect-ratio: 4 / 4.6; }
 html:not([data-theme="classic"]) .shead { margin-bottom: 28px; }
 html:not([data-theme="classic"]) .hero-media { aspect-ratio: 1 / 1.02; margin-top: 10px; }

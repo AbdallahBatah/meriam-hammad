@@ -153,3 +153,24 @@ html[dir="rtl"] .benefits li { padding: 16px 30px 16px 0; }
 .btn.btn--wa.btn--ghost-wa:hover { background: rgba(37, 211, 102, 0.1); color: #0e7a40; }
 html[data-theme="classic"] .btn.btn--wa.btn--ghost-wa { color: #5fe39a; }
 .inq-foot .inq-note { flex-basis: 100%; margin: 0; }
+
+/* ── Mobile polish (Dec 24) */
+.btn svg { flex: none; }
+@media (max-width: 600px) {
+  /* button pairs (form/booking + WhatsApp): same full width, stacked */
+  :where(div, nav, form):has(> .btn--wa) > .btn { flex: 1 1 100%; justify-content: center; }
+  .inq-foot > .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 900px) {
+  /* text first, then one photo in a consistent landscape frame (avoids two photos back to back after the page hero) */
+  .media-split > .media-split__img { order: 2; aspect-ratio: 4 / 3 !important; border-radius: 20px; }
+  .media-split--rev > .media-split__img { order: 2; }
+}
+/* grid columns must be able to shrink below their content's natural width (long select options, date inputs) */
+.inq > *, .media-split > *, .split > *, .contact > *, .pdetail > *, .feature > * { min-width: 0; }
+.field input, .field select, .field textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.field select { text-overflow: ellipsis; }
+.form { grid-template-columns: minmax(0, 1fr); }
+.form .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .form .row { grid-template-columns: minmax(0, 1fr); } }

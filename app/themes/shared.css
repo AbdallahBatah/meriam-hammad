@@ -147,3 +147,21 @@ html[data-theme] .btn.btn--wa.btn--ghost-wa { background: transparent; color: #1
 html[data-theme] .btn.btn--wa.btn--ghost-wa:hover { background: rgba(37, 211, 102, 0.1); color: #0e7a40; }
 html[data-theme][data-theme="classic"] .btn.btn--wa.btn--ghost-wa { color: #5fe39a; }
 html[data-theme] .inq-foot .inq-note { flex-basis: 100%; margin: 0; }
+html[data-theme] .btn svg { flex: none; }
+@media (max-width: 600px) {
+html[data-theme] :where(div, nav, form):has(> .btn--wa) > .btn { flex: 1 1 100%; justify-content: center; }
+html[data-theme] .inq-foot > .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 900px) {
+html[data-theme] .media-split > .media-split__img { order: 2; aspect-ratio: 4 / 3 !important; border-radius: 20px; }
+html[data-theme] .media-split--rev > .media-split__img { order: 2; }
+}
+html[data-theme] .inq > *, html[data-theme] .media-split > *, html[data-theme] .split > *, html[data-theme] .contact > *, html[data-theme] .pdetail > *, html[data-theme] .feature > * { min-width: 0; }
+html[data-theme] .field input, html[data-theme] .field select, html[data-theme] .field textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+html[data-theme] .field select { text-overflow: ellipsis; }
+html[data-theme] .form { grid-template-columns: minmax(0, 1fr); }
+html[data-theme] .form .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-theme] .field { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+html[data-theme] .form .row { grid-template-columns: minmax(0, 1fr); }
+}
