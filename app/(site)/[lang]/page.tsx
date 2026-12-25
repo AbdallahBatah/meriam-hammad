@@ -67,7 +67,10 @@ export default async function Home({ params }: P) {
           </div>
           {heroStyle === "video" ? (
             <div className="hero-video" data-drift={fx ? "-30" : undefined}>
-              <video src={t("video.home.hero")} poster={t("video.home.poster")} autoPlay muted loop playsInline preload="metadata" data-autoplay aria-label={t("home.founder.name")} />
+              <span className="hero-video__back" aria-hidden />
+              <div className="hero-video__frame">
+                <video src={t("video.home.hero")} poster={t("video.home.poster")} autoPlay muted loop playsInline preload="metadata" data-autoplay aria-label={t("home.founder.name")} />
+              </div>
             </div>
           ) : (
             <div className="mosaic" aria-hidden>

@@ -229,10 +229,22 @@ html[lang="ar"] .d-m { font-size: clamp(28px, 3vw, 46px); line-height: 1.35; }
   .npc__btn { width: 34px; height: 34px; }
 }
 
-/* Homepage top: single rounded video (Admin → Settings → Top of the homepage = Video) */
-.hero-video { position: relative; width: 100%; max-width: 540px; margin-inline-start: auto; aspect-ratio: 4 / 5; border-radius: 30px; overflow: hidden; background: var(--ink-2); box-shadow: 0 40px 90px -50px rgba(40, 45, 30, 0.55); }
-.hero-video video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+/* Homepage top: single rounded video (Admin → Settings → Top of the homepage = Video).
+   The frame floats gently; a soft offset card sits behind it. */
+.hero-video { position: relative; width: 100%; max-width: 500px; margin-inline-start: auto; aspect-ratio: 4 / 5; }
+.hero-video__back { position: absolute; inset: 0; border-radius: 32px; background: color-mix(in srgb, var(--honey) 14%, transparent); border: 1px solid color-mix(in srgb, var(--honey) 30%, transparent); transform: translate(22px, 22px) rotate(3deg); animation: heroBack 9s ease-in-out infinite; }
+html[dir="rtl"] .hero-video__back { transform: translate(-22px, 22px) rotate(-3deg); animation-name: heroBackRtl; }
+.hero-video__frame { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; background: var(--ink-2); box-shadow: 0 40px 80px -40px rgba(40, 45, 30, 0.6); animation: heroFloat 7s ease-in-out infinite; will-change: transform; }
+.hero-video__frame video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+@keyframes heroFloat { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-14px) rotate(0.6deg); } }
+@keyframes heroBack { 0%, 100% { transform: translate(22px, 22px) rotate(3deg); } 50% { transform: translate(26px, 30px) rotate(4.5deg); } }
+@keyframes heroBackRtl { 0%, 100% { transform: translate(-22px, 22px) rotate(-3deg); } 50% { transform: translate(-26px, 30px) rotate(-4.5deg); } }
 html[dir="rtl"] .hero-video { margin-inline-start: 0; margin-inline-end: auto; }
+@media (prefers-reduced-motion: reduce) { .hero-video__frame, .hero-video__back { animation: none; } }
 @media (max-width: 900px) {
-  .hero-video { max-width: none; aspect-ratio: 1 / 1; border-radius: 22px; margin-top: 8px; }
+  .hero-video { width: min(72%, 300px); max-width: none; margin: 18px auto 14px; }
+  html[dir="rtl"] .hero-video { margin: 18px auto 14px; }
+  .hero-video__frame { border-radius: 22px; }
+  .hero-video__back { border-radius: 24px; transform: translate(14px, 14px) rotate(3deg); }
+  @keyframes heroFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(0.5deg); } }
 }
