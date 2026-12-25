@@ -214,3 +214,9 @@ html[data-theme] .hdr__in { gap: 16px; }
 html[data-theme] .nav__btn { padding-inline: 8px; font-size: 14px; }
 html[data-theme] .npc__btn { width: 34px; height: 34px; }
 }
+html[data-theme] .hero-video { position: relative; width: 100%; max-width: 540px; margin-inline-start: auto; aspect-ratio: 4 / 5; border-radius: 30px; overflow: hidden; background: var(--ink-2); box-shadow: 0 40px 90px -50px rgba(40, 45, 30, 0.55); }
+html[data-theme] .hero-video video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+html[data-theme][dir="rtl"] .hero-video { margin-inline-start: 0; margin-inline-end: auto; }
+@media (max-width: 900px) {
+html[data-theme] .hero-video { max-width: none; aspect-ratio: 1 / 1; border-radius: 22px; margin-top: 8px; }
+}

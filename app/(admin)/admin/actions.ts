@@ -229,7 +229,7 @@ const SETTING_KEYS = [
   "site_url", "contact_email", "contact_phone", "whatsapp", "address_en", "address_ar", "map_embed", "instagram", "facebook", "linkedin", "youtube", "tiktok",
   "notify_email", "bank_name", "bank_account_name", "bank_iban", "bank_swift", "payment_note_en", "payment_note_ar",
   "ai_enabled", "ai_model", "ai_extra", "llms_txt", "robots_extra", "ga4_id", "gsc_verification", "org_description_en", "org_description_ar",
-  "site_theme", "meta_pixel_id", "google_ads_id", "google_ads_label", "tiktok_pixel_id",
+  "site_theme", "home_hero", "meta_pixel_id", "google_ads_id", "google_ads_label", "tiktok_pixel_id",
 ];
 export async function saveSettings(fd: FormData) {
   const u = await requireUser();

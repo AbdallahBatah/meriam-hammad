@@ -24,6 +24,13 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             </select>
             <small>Switch at any time: the content, pages, menu and forms stay the same; only the look and the animations change. To preview a design in your own browser without changing it for visitors, add ?theme=cream, ?theme=white or ?theme=classic to any page address (?theme=reset to go back).</small>
           </div>
+          <div className="f"><label>Top of the homepage</label>
+            <select name="home_hero" defaultValue={s.home_hero || "video"}>
+              <option value="video">Video: Meriem with the bees, in one rounded frame</option>
+              <option value="honeycomb">Honeycomb: seven hexagon photos with the video in the centre</option>
+            </select>
+            <small>Works with every design. Preview in your own browser: <a href="/?hero=video" target="_blank" rel="noopener">video</a> · <a href="/?hero=honeycomb" target="_blank" rel="noopener">honeycomb</a> · <a href="/?hero=reset" target="_blank" rel="noopener">back to saved</a>.</small>
+          </div>
           <div className="f"><label>Quick preview</label>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <a className="a-btn" href="/?theme=cream" target="_blank" rel="noopener">Cream</a>

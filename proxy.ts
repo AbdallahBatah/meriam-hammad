@@ -29,6 +29,17 @@ export function proxy(req: NextRequest) {
     return res;
   }
 
+  // ?hero=video|honeycomb previews the top of the homepage in the team's own browser (?hero=reset clears it)
+  const hero = req.nextUrl.searchParams.get("hero");
+  if (hero !== null) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete("hero");
+    const res = NextResponse.redirect(url);
+    if (hero === "video" || hero === "honeycomb") res.cookies.set("swarm_hero", hero, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+    else res.cookies.delete("swarm_hero");
+    return res;
+  }
+
   // /en/... is never public — redirect to the clean URL
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const url = req.nextUrl.clone();

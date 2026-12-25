@@ -8,7 +8,7 @@ import { getPrograms, getFaqs, getProjects, nextSession, unitPrice } from "@/lib
 import { Arrow, Calendar, GLYPHS } from "@/components/icons";
 import CubeGallery from "@/components/fx/CubeGallery";
 import Countdown from "@/components/site/Countdown";
-import { getTheme } from "@/lib/theme";
+import { getTheme, getHero } from "@/lib/theme";
 import PathList from "@/components/site/PathList";
 import PromoBanner from "@/components/site/PromoBanner";
 import InquiryForm from "@/components/site/InquiryForm";
@@ -28,7 +28,7 @@ export default async function Home({ params }: P) {
   const { lang } = await params;
   const t = await getT(lang);
   const h = (p: string) => href(lang, p);
-  const [programs, faqs, projects, next, s, theme] = await Promise.all([getPrograms(), getFaqs(), getProjects(), nextSession(), getSettings(), getTheme()]);
+  const [programs, faqs, projects, next, s, theme, heroStyle] = await Promise.all([getPrograms(), getFaqs(), getProjects(), nextSession(), getSettings(), getTheme(), getHero()]);
   const fx = theme === "classic"; // classic design: scroll-driven effects
   const cert = programs.find((p) => p.booking_mode === "book");
   const ar = lang === "ar";
@@ -65,21 +65,27 @@ export default async function Home({ params }: P) {
               </Link>
             )}
           </div>
-          <div className="mosaic" aria-hidden>
-            {/* honeycomb flower: video in the centre, six photos around it */}
-            {([
-              [20, 6.9, "img.home.hero.1", -30, ".15s"], [52, 6.9, "img.home.hero.2", -60, ".25s"],
-              [4, 34.15, "img.home.hero.5", -15, ".35s"], [68, 34.15, "img.home.hero.3", -45, ".45s"],
-              [20, 61.4, "img.founder", -25, ".55s"], [52, 61.4, "img.home.hero.4", -70, ".65s"],
-            ] as const).map(([l, tp, k, d, dl]) => (
-              <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }} data-drift={fx ? d : undefined}>
-                <img src={t(k)} alt="" style={{ objectPosition: "50% 30%" }} />
-              </div>
-            ))}
-            <div className="mosaic__cell mosaic__cell--video" style={{ transitionDelay: ".05s" }} data-drift={fx ? "-40" : undefined}>
-              <video src={t("video.home.hero")} poster={t("video.home.poster")} autoPlay muted loop playsInline preload="metadata" data-autoplay />
+          {heroStyle === "video" ? (
+            <div className="hero-video" data-drift={fx ? "-30" : undefined}>
+              <video src={t("video.home.hero")} poster={t("video.home.poster")} autoPlay muted loop playsInline preload="metadata" data-autoplay aria-label={t("home.founder.name")} />
             </div>
-          </div>
+          ) : (
+            <div className="mosaic" aria-hidden>
+              {/* honeycomb flower: video in the centre, six photos around it */}
+              {([
+                [20, 6.9, "img.home.hero.1", -30, ".15s"], [52, 6.9, "img.home.hero.2", -60, ".25s"],
+                [4, 34.15, "img.home.hero.5", -15, ".35s"], [68, 34.15, "img.home.hero.3", -45, ".45s"],
+                [20, 61.4, "img.founder", -25, ".55s"], [52, 61.4, "img.home.hero.4", -70, ".65s"],
+              ] as const).map(([l, tp, k, d, dl]) => (
+                <div key={k} className="mosaic__cell" style={{ top: `${tp}%`, insetInlineStart: `${l}%`, transitionDelay: dl }} data-drift={fx ? d : undefined}>
+                  <img src={t(k)} alt="" style={{ objectPosition: "50% 30%" }} />
+                </div>
+              ))}
+              <div className="mosaic__cell mosaic__cell--video" style={{ transitionDelay: ".05s" }} data-drift={fx ? "-40" : undefined}>
+                <video src={t("video.home.hero")} poster={t("video.home.poster")} autoPlay muted loop playsInline preload="metadata" data-autoplay />
+              </div>
+            </div>
+          )}
         </div>
         {fx && <div className="scroll-cue"><i />{t("global.scroll")}</div>}
       </section>
