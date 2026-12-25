@@ -37,5 +37,6 @@ export function contactOptions(t: T) {
     o("gift", "contact.topic.gift", "gift"),
     o("research", "contact.topic.research", "research"),
     o("membership", "contact.topic.membership", "membership"),
+    o("nature-credit", "npc.title", "membership"),
   ];
 }

@@ -48,7 +48,6 @@ export default async function Home({ params }: P) {
       <section className="hero">
         <div className="container hero__grid">
           <div data-bee-stop="center" data-bee-x="0.47">
-            <span className="eyebrow">{t("home.hero.eyebrow")}</span>
             <h1 className="display d-xxl hero__title">
               <span className="line"><span>{t("home.hero.title.1")}</span></span>
               <span className="line"><span><em>{t("home.hero.title.2")}</em></span></span>
@@ -89,34 +88,10 @@ export default async function Home({ params }: P) {
       <PromoBanner label={t("promo.label")} cta={t("promo.cta")} slides={[1, 2, 3].map((i) => ({ text: t(`promo.${i}.t`), href: h(t(`promo.${i}.link`) || "/"), image: t(`img.promo.${i}`) }))} />
 
 
-      {/* ───────── MANIFESTO */}
-      <section className="section">
-        <div className="container" data-bee-stop="left">
-          <span className="eyebrow">{t("home.intro.label")}</span>
-          {fx
-            ? <p className="manifesto__text" data-words data-highlight={ar ? "الملقِّحات|النحل|الخلية" : "pollinator|native|bee|hive-based"}>{t("home.intro.text")}</p>
-            : <p className="manifesto__text" data-reveal>{t("home.intro.text")}</p>}
-          <div className="stats">
-            {[1, 2, 3].map((i) => (
-              <div className="stat" key={i} data-reveal style={{ ["--d" as string]: `${i * 0.12}s` }}>
-                <div className="stat__n" data-count={fx ? t(`home.stat${i}.n`) : undefined}>{t(`home.stat${i}.n`)}</div>
-                <div className="stat__l">{t(`home.stat${i}.l`)}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ───────── PILLARS */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="container">
-          <div className="shead" data-bee-stop="right">
-            <div>
-              <span className="eyebrow">{t("home.pillars.label")}</span>
-              <h2 className="display d-l" data-reveal>{t("home.pillars.title")}</h2>
-            </div>
-          </div>
-          <div className="comb" data-stagger>
+          <div className="comb" data-stagger data-bee-stop="right">
             {pillars.map(([g, k, link, img], i) => {
               const G = GLYPHS[g];
               return (

@@ -29,21 +29,6 @@ export default async function GiftShop({ params }: P) {
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}><a href="#enquire" className="btn btn--honey">{t("giftshop.inquiry.title")} <Arrow /></a><WaButton topic={t("global.nav.giftshop")} source="giftshop-hero" /></div>
       </PageHero>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="shead" data-bee-stop="right"><div><span className="eyebrow">{t("giftshop.label")}</span></div></div>
-          <div className="pcards" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 250px), 1fr))" }} data-stagger>
-            {G.map((i) => (
-              <a href="#enquire" className="pcard2" key={i} data-pick={"g" + i}>
-                <figure><img src={t(`img.giftshop.g${i}`)} alt={t(`giftshop.g${i}.t`)} loading="lazy" /></figure>
-                <div><h3>{t(`giftshop.g${i}.t`)}</h3><p>{t(`giftshop.g${i}.d`)}</p></div>
-              </a>
-            ))}
-          </div>
-          {t("giftshop.more") && <p className="muted" style={{ marginTop: 26 }} data-reveal>{t("giftshop.more")}</p>}
-        </div>
-      </section>
-
       <section className="section band" id="enquire">
         <div className="container inq">
           <div data-bee-stop="left">

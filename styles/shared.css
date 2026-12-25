@@ -207,3 +207,24 @@ html[lang="ar"] .d-m { font-size: clamp(28px, 3vw, 46px); line-height: 1.35; }
   .phero .display { max-width: 18ch; font-size: clamp(46px, 5vw, 84px); }
 }
 .shead .display { max-width: 20ch; }
+
+/* Nature Positive Credit: leaf icon in the top bar, details on hover / tap */
+.npc { position: relative; margin-inline-start: 4px; }
+.npc__btn { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--honey); cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.npc__btn:hover, .npc.is-open .npc__btn, .npc:focus-within .npc__btn { background: var(--honey); border-color: var(--honey); color: var(--ink); }
+.npc__pop { position: absolute; top: calc(100% + 14px); inset-inline-end: -40px; width: 300px; padding: 20px 22px; border-radius: 18px; background: var(--ink-2); border: 1px solid var(--line); box-shadow: 0 24px 60px -30px rgba(30, 35, 20, 0.45); display: grid; gap: 8px; text-align: start; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s; z-index: 60; }
+.npc__pop::before { content: ""; position: absolute; inset: -14px 0 auto; height: 14px; }
+.npc:hover .npc__pop, .npc.is-open .npc__pop, .npc:focus-within .npc__pop { opacity: 1; visibility: visible; transform: none; }
+.npc__ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--honey) 16%, transparent); color: var(--honey); }
+.npc__pop strong { font-family: var(--f-display); font-size: 22px; font-weight: 600; color: var(--cream); line-height: 1.15; }
+.npc__pop p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted, var(--cream)); }
+.npc__pop .link-arrow { margin-top: 6px; font-size: 14px; }
+.mmenu__npc summary { display: flex; align-items: center; gap: 10px; }
+.mmenu__npc summary svg { color: var(--honey); flex: none; }
+.mmenu__npc p { margin: 0 0 10px; line-height: 1.55; }
+.nav__btn { white-space: nowrap; }
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .hdr__in { gap: 16px; }
+  .nav__btn { padding-inline: 8px; font-size: 14px; }
+  .npc__btn { width: 34px; height: 34px; }
+}

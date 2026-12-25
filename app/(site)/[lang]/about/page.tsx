@@ -62,9 +62,6 @@ export default async function About({ params }: P) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container" data-bee-stop="center"><p className="quote" data-reveal>{t("about.quote")}</p></div>
-      </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container split">

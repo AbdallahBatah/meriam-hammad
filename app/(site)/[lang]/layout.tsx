@@ -51,6 +51,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const L = {
     home: t("global.nav.home"), about: t("global.nav.about"), bschool: t("global.nav.bschool"), workshop: t("global.nav.workshop"),
     rnd: t("global.nav.rnd"), giftshop: t("global.nav.giftshop"), community: t("global.nav.community"), contact: t("global.nav.contact"), switch: t("global.lang.switch"),
+    npcTitle: t("npc.title"), npcText: t("npc.text"), npcCta: t("npc.cta"),
     programmesTitle: t("global.mega.programmes.title"), programmesIntro: t("global.mega.programmes.intro"), next: t("global.mega.next"),
     ask: t("global.mega.ask"), askCta: t("global.mega.askcta"), overview: lang === "ar" ? "نظرة على مدرسة النحل" : "BeeSchool overview",
   };
@@ -127,7 +128,7 @@ export default async function SiteLayout({ children, params }: { children: React
             price: money(next.discount_price ?? next.price, lang) + (next.discount_price ? ` · ${lang === "ar" ? next.discount_label_ar : next.discount_label_en}` : ""),
             image: t("img.home.training"),
           } : null}
-          links={{ home: h("/"), about: h("/about"), bschool: h("/b-school"), workshop: h("/workshop"), rnd: h("/research"), giftshop: h("/gift-shop"), community: h("/community"), contact: h("/contact") }}
+          links={{ home: h("/"), about: h("/about"), bschool: h("/b-school"), workshop: h("/workshop"), rnd: h("/research"), giftshop: h("/gift-shop"), community: h("/community"), contact: h("/contact"), npc: h("/contact?topic=nature-credit") }}
         />
         <main id="main">
           {classic && <BeeJourney />}

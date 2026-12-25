@@ -3,7 +3,7 @@ import WaButton from "./WaButton";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Arrow, Chevron, GLYPHS, Calendar } from "../icons";
+import { Arrow, Chevron, GLYPHS, Calendar, Leaf } from "../icons";
 import { basePath, href as hrefFor } from "@/lib/i18n";
 
 type ProgLink = { href: string; title: string; tagline: string; category: string; group?: string };
@@ -12,7 +12,7 @@ export type HeaderProps = {
   L: Record<string, string>;
   programs: ProgLink[];
   next: null | { href: string; title: string; when: string; price: string; image: string };
-  links: { home: string; about: string; bschool: string; workshop: string; rnd: string; giftshop: string; community: string; contact: string };
+  links: { home: string; about: string; bschool: string; workshop: string; rnd: string; giftshop: string; community: string; contact: string; npc: string };
   dark?: boolean;
 };
 
@@ -20,10 +20,11 @@ export default function Header(p: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [npc, setNpc] = useState(false);
   const pathname = usePathname() || "/";
   const closeT = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  useEffect(() => { setOpen(false); setMobile(false); }, [pathname]);
+  useEffect(() => { setOpen(false); setMobile(false); setNpc(false); }, [pathname]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 20);
     on();
@@ -31,7 +32,7 @@ export default function Header(p: HeaderProps) {
     return () => window.removeEventListener("scroll", on);
   }, []);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMobile(false); } };
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMobile(false); setNpc(false); } };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, []);
@@ -73,6 +74,16 @@ export default function Header(p: HeaderProps) {
                 <Link key={h} href={h} className={"nav__btn" + (active(h) ? " is-active" : "")}>{label}</Link>
               )
             )}
+            {/* Nature Positive Credit: icon right after Community & Membership, details on hover / tap */}
+            <div className={"nav__item npc" + (npc ? " is-open" : "")} onMouseLeave={() => setNpc(false)}>
+              <button type="button" className="npc__btn" aria-label={L.npcTitle} aria-expanded={npc} onClick={() => setNpc(!npc)}><Leaf width={18} height={18} /></button>
+              <div className="npc__pop" role="dialog" aria-label={L.npcTitle}>
+                <span className="npc__ico"><Leaf width={20} height={20} /></span>
+                <strong>{L.npcTitle}</strong>
+                <p>{L.npcText}</p>
+                <Link href={p.links.npc} className="link-arrow">{L.npcCta} <Arrow /></Link>
+              </div>
+            </div>
           </nav>
           <div className="hdr__actions">
             <a href={switchHref} className="lang-switch" hrefLang={other} lang={other}>{L.switch}</a>
@@ -134,6 +145,10 @@ export default function Header(p: HeaderProps) {
         <Link className="mmenu__top" href={p.links.rnd}>{L.rnd}</Link>
         <Link className="mmenu__top" href={p.links.giftshop}>{L.giftshop}</Link>
         <Link className="mmenu__top" href={p.links.community}>{L.community}</Link>
+        <details className="mmenu__npc">
+          <summary><Leaf width={18} height={18} /> {L.npcTitle}</summary>
+          <div><p>{L.npcText}</p><Link href={p.links.npc}>{L.npcCta} →</Link></div>
+        </details>
         <div className="mmenu__foot">
           <Link href={p.links.contact} className="btn btn--honey">{L.contact} <Arrow /></Link>
           <WaButton source="mobile-menu" />
